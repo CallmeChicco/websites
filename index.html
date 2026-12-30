@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Websites for local shops and trades: example sites</title>
+<meta name="description" content="Four example one-page websites for London businesses: a garage, a barber, a nail salon and a dry cleaner.">
+<style>
+@font-face { font-family: Lilita; src: url(barber/fonts/lilita-one-latin.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Fredoka; src: url(nails/fonts/fredoka-latin.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Fraunces; src: url(dry-cleaner/fonts/fraunces-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --ink: #1d2433; --road: #dfe4ec; --white: #fff; --pad: clamp(1.1rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.12rem/1.55 "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; } ul { list-style: none; }
+h1, h2, h3 { font-weight: 800; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 4px; }
+.todo { background: #ffe45c; color: var(--ink); padding: 0 .2em; outline: 2px dashed var(--ink); outline-offset: 1px; border-radius: 2px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding: 1.3rem var(--pad); font-weight: 600; }
+.intro { padding: clamp(2.5rem, 7vw, 6rem) var(--pad) clamp(2.5rem, 6vw, 5rem); display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem 4rem; align-items: end; max-width: 1500px; margin: auto; }
+h1 { font-size: clamp(2.7rem, 6.6vw, 6rem); line-height: .97; }
+.intro p + p { margin-top: .8rem; }
+
+/* Each example is a shop unit: sign, awning, window */
+.parade { background: linear-gradient(var(--white) 0 90px, var(--road) 90px); padding: 0 var(--pad) clamp(3rem, 7vw, 6rem); }
+.parade ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3.5vw, 3.5rem); max-width: 1400px; margin: auto; }
+.front { display: block; text-decoration: none; background: var(--c); border-radius: 6px 6px 0 0; }
+.sign { display: block; color: var(--t); font-size: clamp(1.5rem, 2.7vw, 2.4rem); line-height: 1.1; padding: 1rem 1.2rem .9rem; text-align: center; }
+.awning { --m: radial-gradient(circle at 16px 28px, #000 15.5px, #0000 16.5px) 0 0 / 64px 44px round, radial-gradient(circle at 48px 28px, #000 15.5px, #0000 16.5px) 0 0 / 64px 44px round, linear-gradient(#000 0 0) 0 0 / 100% 28px no-repeat; display: block; position: relative; z-index: 1; height: 44px; margin: 0 -8px -6px; background: linear-gradient(90deg, var(--a) 50%, var(--white) 50%) 0 0 / 64px 44px round; -webkit-mask: var(--m); mask: var(--m); }
+.window { display: block; position: relative; padding: 0 12px 12px; }
+.window .desk { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; object-fit: cover; object-position: top; }
+.window .phone { position: absolute; right: 26px; bottom: -26px; width: 21%; height: auto; border: 5px solid var(--ink); border-radius: 14px; background: var(--ink); }
+.front:hover .window { opacity: .92; }
+.shop h3 { font-size: 1.5rem; margin-top: 1.5rem; padding-right: 27%; }
+.shop p { margin-top: .5rem; max-width: 56ch; }
+.shop .open:hover { text-decoration-thickness: 3px; }
+.shop .open { display: inline-block; margin-top: .9rem; font-weight: 700; }
+
+.gets, .talk { padding: clamp(3rem, 7vw, 6rem) var(--pad); max-width: 1500px; margin: auto; }
+.gets { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem 4rem; }
+h2 { font-size: clamp(2rem, 4vw, 3.3rem); }
+.gets ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3rem; } .gets b { display: block; font-size: 1.2rem; }
+.talkwrap { background: var(--ink); color: var(--white); }
+.talkwrap :focus-visible { outline-color: var(--white); }
+.talk { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem 4rem; padding-block: clamp(2.8rem, 6vw, 5rem); }
+.talk .ways { font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; } .talk .ways + p { margin-top: 1rem; }
+footer { padding: 1.5rem var(--pad); }
+@media (max-width: 860px) { .intro, .gets, .talk { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 680px) { .parade ul, .gets ul { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><span data-fill="name">Ali Chicco</span><a href="#contact">Get in touch</a></div>
+  <div class="intro">
+    <h1>Websites for the shops people walk past.</h1>
+    <div><p>I build simple one-page websites for London garages, barbers, salons and other local businesses.</p><p>Here are four example sites. The businesses are made up, but you can open each page and try it out.</p></div>
+  </div>
+</header>
+<main>
+<section class="parade" aria-label="Example websites">
+  <ul>
+    <li class="shop" style="--c:#15222b;--t:#ffd10f;--a:#ffd10f"><a class="front" href="garage/index.html" aria-label="Open the garage example site"><span class="sign" style="font-family:Bahnschrift,'DIN Alternate','Roboto Condensed',Arial,sans-serif;font-weight:700">Tarn Yard Motors</span><span class="awning"></span><span class="window"><img class="desk" src="screenshots/garage-desktop.png" width="1280" height="800" alt="Garage example site on a computer: a car on a lift and a number plate booking box"><img class="phone" src="screenshots/garage-mobile.png" width="750" height="1500" alt=""></span></a>
+      <h3>Garage and MOT centre</h3><p>Customers tap the part of the car that's playing up and see a starting price. It also works out the earliest date they can renew their MOT.</p><a class="open" href="garage/index.html">Open the garage site</a></li>
+    <li class="shop" style="--c:#1b2a70;--t:#fff;--a:#d3222f"><a class="front" href="barber/index.html" aria-label="Open the barber example site"><span class="sign" style="font-family:Lilita,'Arial Black',sans-serif">Ninepenny Barbers</span><span class="awning"></span><span class="window"><img class="desk" src="screenshots/barber-desktop.png" width="1280" height="800" alt="Barber example site on a computer: large red lettering beside a full-height barber's pole"><img class="phone" src="screenshots/barber-mobile.png" width="750" height="1500" alt=""></span></a>
+      <h3>Barber shop</h3><p>Shows whether the shop is open right now, lists every price, and lets customers see what each clipper grade looks like.</p><a class="open" href="barber/index.html">Open the barber site</a></li>
+    <li class="shop" style="--c:#35102b;--t:#fff;--a:#a78bd6"><a class="front" href="nails/index.html" aria-label="Open the nail and beauty salon example site"><span class="sign" style="font-family:Fredoka,'Trebuchet MS',sans-serif;font-weight:600">Plum &amp; Pumice</span><span class="awning"></span><span class="window"><img class="desk" src="screenshots/nails-desktop.png" width="1280" height="800" alt="Nail salon example site on a computer: a fan of nail polish swatches in eleven colours"><img class="phone" src="screenshots/nails-mobile.png" width="750" height="1500" alt=""></span></a>
+      <h3>Nail and beauty salon</h3><p>Customers pick a polish from the swatch fan, the page changes to match, and the colour goes into their booking request.</p><a class="open" href="nails/index.html">Open the salon site</a></li>
+    <li class="shop" style="--c:#0f3d33;--t:#fff;--a:#e2561b"><a class="front" href="dry-cleaner/index.html" aria-label="Open the dry cleaner and tailor example site"><span class="sign" style="font-family:Fraunces,Georgia,serif;font-weight:600">Tuck &amp; Steam</span><span class="awning"></span><span class="window"><img class="desk" src="screenshots/dry-cleaner-desktop.png" width="1280" height="800" alt="Dry cleaner example site on a computer: clothes hanging on a rail with price tags"><img class="phone" src="screenshots/dry-cleaner-mobile.png" width="750" height="1500" alt=""></span></a>
+      <h3>Dry cleaner and tailor</h3><p>The price list hangs on a rail. Customers add clothes to a ticket and see the total before they leave the house.</p><a class="open" href="dry-cleaner/index.html">Open the dry cleaner site</a></li>
+  </ul>
+</section>
+<section class="gets" aria-labelledby="gh">
+  <h2 id="gh">What a one-page site does for you</h2>
+  <ul>
+    <li><b>One tap to call</b>Your number works as a button on any phone.</li>
+    <li><b>Prices up front</b>People can check what you do and what it costs before they ring.</li>
+    <li><b>Hours and location</b>When you're open, where you are and how to get there.</li>
+    <li><b>Bookings and questions</b>A short form for customers who'd rather not call.</li>
+    <li><b>Built for phones</b>Easy to read on a small screen, and it fits a big one too.</li>
+    <li><b>Made for your trade</b>Your own colours, wording and layout, like the four above.</li>
+  </ul>
+</section>
+</main>
+<section class="talkwrap" id="contact" aria-labelledby="ch"><div class="talk">
+  <h2 id="ch">Want one for your business?</h2>
+  <div><p class="ways">Email <span data-fill="email">ali_daoud123@outlook.com</span></p><p>Tell me what you do and where you are, and I'll talk you through what your page could look like.</p></div>
+</div></section>
+<footer><p>The four sites on this page are examples for fictional businesses, not work for real clients.</p></footer>
+<script>
+/* YOUR DETAILS: change the two lines below, keep the quote marks, then save.
+   The email turns into a link. */
+const details = {
+  name: 'Ali Chicco',
+  email: 'ali_daoud123@outlook.com'
+};
+document.querySelectorAll('[data-fill]').forEach(el => {
+  const k = el.dataset.fill, v = details[k];
+  if (v.startsWith('[')) { el.textContent = v; el.classList.add('todo'); return; }
+  if (k === 'name') { el.textContent = v; return; }
+  const a = document.createElement('a');
+  a.href = k === 'phone' ? 'tel:' + v.replace(/[^+\d]/g, '') : 'mailto:' + v;
+  a.textContent = v; el.replaceChildren(a);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tarn Yard Motors: MOT, servicing and repairs</title>
+<meta name="description" content="MOT tests, servicing, tyres, brakes and repairs, with prices shown up front. Example website for a fictional garage.">
+<style>
+/* Number-plate yellow, tarmac, painted workshop floor. Type: the DIN faces already on phones and PCs. */
+:root {
+  --plate: #ffd10f; --tar: #15222b; --floor: #dde3e4; --white: #fff; --steel: #5b6d78; --red: #c1271a;
+  --din: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Liberation Sans Narrow", "Arial Narrow", Arial, sans-serif;
+  --pad: clamp(1.1rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--floor); color: var(--tar); font: 400 1.1rem/1.5 var(--din); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+h1, h2 { font-stretch: 75%; font-weight: 700; line-height: .98; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); }
+input:not([type=radio]):focus-within, :focus-visible { outline: 3px solid var(--tar); outline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.btn { display: inline-block; background: var(--tar); color: var(--white); border: 0; border-radius: 4px; padding: .85rem 1.4rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #2c4352; }
+
+.top { background: var(--plate); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.5rem; padding: 1rem var(--pad); }
+.name { font-weight: 700; font-size: 1.35rem; text-decoration: none; }
+.bar nav { display: flex; align-items: center; gap: 1.6rem; }
+.bar nav a { text-underline-offset: .3em; }
+.bar nav a:not(.btn):not(:hover) { text-decoration: none; }
+.pitch { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; padding: clamp(1.2rem, 3vw, 2.6rem) var(--pad) clamp(2rem, 4vw, 3rem); }
+h1 { font-size: clamp(3.1rem, 8vw, 7rem); line-height: .88; }
+.reg label { display: block; font-weight: 700; margin-bottom: .5rem; }
+.plate { display: flex; background: var(--white); border: 3px solid var(--tar); border-radius: 9px; overflow: hidden; }
+.plate span { flex: none; background: #113a8f; color: var(--white); font-weight: 700; display: grid; place-items: end center; padding: .5rem .6rem; }
+.plate input { flex: 1; min-width: 0; border: 0; background: none; text-align: center; text-transform: uppercase; font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1; padding: .7rem .4rem .6rem; letter-spacing: .05em; }
+.plate input::placeholder { color: #6a6a6a; opacity: 1; }
+.plate input:focus-within { outline: none; }
+.plate:focus-within { outline: 3px solid var(--tar); outline-offset: 3px; }
+.reg .btn { width: 100%; margin-top: .7rem; }
+
+/* The bay */
+.bay { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); }
+.lift { background: linear-gradient(#c4ced1 0 86%, #98a5aa 86%); display: flex; align-items: end; justify-content: center; padding: 1.5rem 1rem 0; }
+.lift svg { width: 100%; max-width: 940px; display: block; }
+#car { animation: raise 1.8s cubic-bezier(.5, 0, .2, 1) both .3s; }
+@keyframes raise { from { transform: translateY(100px); } }
+.part { cursor: pointer; transition: fill .15s, stroke .15s; }
+.on .fillp { fill: var(--plate); } .on .linep { stroke: var(--plate); }
+.panel { background: var(--tar); color: var(--white); padding: clamp(1.5rem, 3vw, 2.6rem); display: flex; flex-direction: column; gap: 1.2rem; }
+.panel h2 { font-size: 2.1rem; }
+.panel :focus-visible { outline-color: var(--plate); }
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.parts button { background: #2b3d49; color: var(--white); border: 0; border-radius: 4px; padding: .7rem .9rem; text-align: left; cursor: pointer; }
+.parts button:hover { background: #3d5463; }
+.parts button[aria-pressed=true] { background: var(--plate); color: var(--tar); font-weight: 700; }
+.read { min-height: 9.5rem; }
+.read strong { display: block; font-size: 3.2rem; line-height: 1; font-stretch: 75%; color: var(--plate); margin-bottom: .5rem; }
+
+.wrap { padding: clamp(3rem, 7vw, 6rem) var(--pad); max-width: 1440px; margin: auto; }
+.prices { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem clamp(2rem, 5vw, 5rem); }
+.prices > div p { margin-top: 1rem; max-width: 32ch; }
+table { width: 100%; border-collapse: collapse; }
+.jobs { background: var(--white); border-radius: 4px; }
+.jobs th, .jobs td { padding: .95rem 1.2rem; text-align: left; font-weight: 400; vertical-align: baseline; }
+.jobs tr:nth-child(even) { background: #f0f3f3; }
+.jobs th b { display: block; font-size: 1.2rem; }
+.jobs td { text-align: right; font-weight: 700; font-size: 1.6rem; white-space: nowrap; font-stretch: 85%; }
+.due { background: var(--white); }
+.due .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.due p { margin-top: .8rem; max-width: 46ch; }
+.due label { font-weight: 700; display: block; margin-bottom: .4rem; }
+.due input, .form input, .form select, .form textarea { width: 100%; background: var(--white); border: 2px solid var(--tar); border-radius: 4px; padding: .75rem .8rem; }
+.due output { display: block; margin-top: .9rem; font-size: 1.3rem; line-height: 1.35; min-height: 3.6em; }
+
+.book { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem clamp(2rem, 5vw, 5rem); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
+.form label { font-weight: 700; display: grid; gap: .3rem; align-content: start; }
+.form input, .form select, .form textarea { font-weight: 400; }
+.wide { grid-column: 1 / -1; }
+.note { font-size: 1rem; }
+.done { font-weight: 700; background: var(--plate); border-radius: 4px; padding: .8rem 1rem; }
+.done:empty { display: none; }
+.hours th { text-align: left; font-weight: 400; padding: .3rem 0; } .hours td { text-align: right; font-weight: 700; }
+.find h3 { font-size: 1.35rem; margin: 1.6rem 0 .4rem; } .find h2 + .hours { margin-top: 1rem; }
+.find svg { width: 100%; display: block; border-radius: 4px; margin-top: .9rem; }
+address { font-style: normal; }
+footer { background: var(--tar); color: var(--white); padding: 1.6rem var(--pad); display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+footer :focus-visible { outline-color: var(--plate); }
+.callbar { display: none; }
+
+@media (max-width: 900px) {
+  .pitch, .bay, .prices, .due .wrap, .book { grid-template-columns: minmax(0, 1fr); }
+  .bar nav a:not(.btn) { display: none; }
+  .read { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .bar .btn { display: none; }
+  .form { grid-template-columns: minmax(0, 1fr); }
+  .jobs th, .jobs td { padding-inline: .9rem; }
+  .callbar { display: block; position: sticky; bottom: 0; z-index: 5; background: var(--tar); color: var(--white); text-align: center; font-weight: 700; font-size: 1.2rem; padding: .9rem; text-decoration: none; border-top: 4px solid var(--plate); }
+  .callbar:focus-visible { outline-color: var(--plate); outline-offset: -6px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #car { animation: none; } .part { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="bar">
+    <a class="name" href="#top">Tarn Yard Motors</a>
+    <nav aria-label="Main">
+      <a href="#prices">Prices</a><a href="#mot">MOT dates</a><a href="#find">Hours and location</a>
+      <a class="btn" href="tel:+442079460142">Call 020 7946 0142</a>
+    </nav>
+  </div>
+  <div class="pitch">
+    <h1>MOTs, servicing and repairs.</h1>
+    <form class="reg" id="regform">
+      <label for="reg">Start with your number plate</label>
+      <div class="plate"><span aria-hidden="true">UK</span><input id="reg" autocomplete="off" maxlength="8" placeholder="AB12 CDE" required></div>
+      <button class="btn">Book my car in</button>
+    </form>
+  </div>
+</header>
+
+<main>
+<section class="bay" aria-labelledby="bayh">
+  <div class="lift">
+    <svg viewBox="0 0 900 440" role="img" aria-label="A blue hatchback raised on a workshop lift">
+      <g fill="#8b999f"><path d="M150 0h12v36h-12zM738 0h12v36h-12z"/><path d="M110 36h92v10h-92zM698 36h92v10h-92z" fill="#fff"/></g>
+      <path d="M418 26h60v388h-60z" fill="#c1271a"/><path d="M432 26h8v388h-8zM456 26h8v388h-8z" fill="#8f1a10"/><path d="M380 410h136v14H380z" fill="#7a160d"/>
+      <g id="car">
+        <path d="M330 268h236v14H330zM340 252h26v18h-26zM530 252h26v18h-26z" fill="#15222b"/>
+        <g class="part" data-p="exhaust"><path class="linep" d="M250 254H590L640 262H800" fill="none" stroke="#5b6d78" stroke-width="9"/><rect class="fillp" x="690" y="248" width="82" height="26" rx="12" fill="#5b6d78"/></g>
+        <path d="M108 244C102 204 110 180 140 170L226 152C270 112 312 82 352 76L560 72C622 74 672 104 714 152L762 162C786 170 792 204 786 244L732 248A77 77 0 0 0 578 248H312A77 77 0 0 0 158 248Z" fill="#1e6a8c"/>
+        <path d="M108 232H160L158 248 108 244ZM318 232H572L578 248H312ZM726 232H787L786 244 732 248Z" fill="#124659"/>
+        <path d="M264 152C296 120 326 99 358 95L440 92V152ZM458 92 556 90C602 92 640 114 668 150L458 152Z" fill="#cfe3ea"/>
+        <path d="M449 96V232M334 170C326 190 322 212 322 232M600 160C606 172 604 182 596 196" stroke="#124659" stroke-width="3" fill="none"/>
+        <path d="M466 172h30M350 172h30" stroke="#124659" stroke-width="7" stroke-linecap="round"/>
+        <g class="part" data-p="battery"><rect class="fillp" x="274" y="162" width="46" height="23" rx="2" fill="#15222b"/><path d="M280 156h9v6h-9zM305 156h9v6h-9z" fill="#15222b"/><path d="M280 173h10M285 168v10M304 173h10" stroke="#8b999f" stroke-width="3"/></g>
+        <g class="part" data-p="lights"><path class="fillp" d="M118 186C128 178 140 176 154 176 152 194 140 202 114 204Z" fill="#fff"/><path class="fillp" d="M762 172c16 6 20 18 22 32h-18z" fill="#c1271a"/></g>
+        <g class="part" data-p="tyres"><circle class="linep" cx="235" cy="254" r="48" fill="#dfe5e7" stroke="#15222b" stroke-width="20"/><circle class="linep" cx="655" cy="254" r="48" fill="#dfe5e7" stroke="#15222b" stroke-width="20"/></g>
+        <g class="part" data-p="brakes"><g class="fillp" fill="#5b6d78"><circle class="fillp" cx="235" cy="254" r="27"/><circle class="fillp" cx="655" cy="254" r="27"/></g><g fill="#15222b"><circle cx="235" cy="254" r="9"/><circle cx="655" cy="254" r="9"/></g></g>
+      </g>
+    </svg>
+  </div>
+  <div class="panel">
+    <h2 id="bayh">What needs looking at?</h2>
+    <div class="parts" id="parts">
+      <button data-p="tyres" aria-pressed="true">Tyres</button><button data-p="brakes" aria-pressed="false">Brakes</button>
+      <button data-p="battery" aria-pressed="false">Battery</button><button data-p="exhaust" aria-pressed="false">Exhaust</button>
+      <button data-p="lights" aria-pressed="false">Lights</button><button data-p="unsure" aria-pressed="false">Not sure</button>
+    </div>
+    <p class="read" id="read" aria-live="polite"><strong>From £55</strong>Per tyre, fitted and balanced, with the old one taken away.</p>
+    <a class="btn" style="background:var(--plate);color:var(--tar);text-align:center" href="#book" id="partbook">Book tyres</a>
+  </div>
+</section>
+
+<section class="wrap prices" id="prices" aria-labelledby="ph">
+  <div><h2 id="ph">Prices before we start</h2><p>If we find something else, we ring you with a price first. We only do the work you say yes to.</p></div>
+  <table class="jobs">
+    <tr><th scope="row"><b>MOT test</b>Cars and small vans, about an hour</th><td>£45</td></tr>
+    <tr><th scope="row"><b>Oil and filter change</b>Oil, filter and fluid top-ups</th><td>£79</td></tr>
+    <tr><th scope="row"><b>Interim service</b>Every 6 months or 6,000 miles</th><td>£129</td></tr>
+    <tr><th scope="row"><b>Full service</b>Every 12 months or 12,000 miles</th><td>£199</td></tr>
+    <tr><th scope="row"><b>Full service with MOT</b>Both done in the same visit</th><td>£229</td></tr>
+    <tr><th scope="row"><b>Fault code check</b>For when a warning light comes on</th><td>£40</td></tr>
+    <tr><th scope="row"><b>Puncture repair</b>If the tyre is safe to mend</th><td>£20</td></tr>
+  </table>
+</section>
+
+<section class="due" id="mot" aria-labelledby="mh"><div class="wrap">
+  <div><h2 id="mh">How early can you renew your MOT?</h2><p>You can test up to a month, minus a day, before the MOT runs out and still keep the same renewal date next year.</p></div>
+  <div><label for="exp">When does your MOT run out?</label><input type="date" id="exp"><output id="out" for="exp">Pick the date and we'll work out the earliest day to come in.</output></div>
+</div></section>
+
+<section class="wrap book" id="book">
+  <div>
+    <h2>Ask for a booking</h2>
+    <form class="form" id="enq">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Number plate<input name="reg" id="reg2" autocomplete="off" style="text-transform:uppercase"></label>
+      <label>What do you need?<select id="job"><option>MOT test</option><option>Service</option><option>Service with MOT</option><option>Tyres</option><option>Brakes</option><option>Battery</option><option>Exhaust</option><option>Lights</option><option>Not sure</option></select></label>
+      <label class="wide">Anything we should know?<textarea rows="3"></textarea></label>
+      <p class="wide note">This form is a demo. Nothing you type is sent or saved.</p>
+      <div class="wide"><button class="btn">Send booking request</button></div>
+      <p class="wide done" id="done" role="status"></p>
+    </form>
+  </div>
+  <div class="find" id="find">
+    <h2>Find us</h2>
+    <table class="hours">
+      <tr><th scope="row">Monday to Friday</th><td>8am to 6pm</td></tr>
+      <tr><th scope="row">Saturday</th><td>8.30am to 1pm</td></tr>
+      <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+    </table>
+    <svg viewBox="0 0 560 270" role="img" aria-label="Sketch map: the garage is in Tarn Yard, off Madeup Road, behind the railway bridge">
+      <rect width="560" height="270" fill="#c4ced1"/><path d="M-10 200 570 150M150 -10 190 280M390 160 400 60" stroke="#fff" stroke-width="30" fill="none"/>
+      <path d="M-10 60 570 20" stroke="#15222b" stroke-width="10"/><path d="M-10 60 570 20" stroke="#c4ced1" stroke-width="4" stroke-dasharray="8 8"/>
+      <rect x="330" y="52" width="140" height="58" rx="6" fill="#ffd10f" stroke="#15222b" stroke-width="3"/>
+      <g fill="#15222b" font-family="Bahnschrift, Arial Narrow, Arial, sans-serif" font-size="19"><text x="400" y="87" text-anchor="middle" font-weight="700">Tarn Yard</text><text x="232" y="186" transform="rotate(-5 232 186)">Madeup Road</text><text x="20" y="42" font-size="16" transform="rotate(-4 20 42)">Railway</text></g>
+    </svg>
+    <h3>Address</h3>
+    <address>Unit 2, Tarn Yard, Madeup Road, Exampleton, London&nbsp;E0&nbsp;0AA</address>
+    <p>Turn in beside the railway bridge. Customer parking is on the left.</p>
+    <h3>Contact</h3>
+    <p><a href="tel:+442079460142">020 7946 0142</a><br><a href="mailto:tarnyard@example.com">tarnyard@example.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer><p>Tarn Yard Motors</p><p>This is an example website for a fictional business. Prices, address and phone number are made up.</p></footer>
+<a class="callbar" href="tel:+442079460142">Call 020 7946 0142</a>
+
+<script>
+const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s);
+const info = {
+  tyres: ['From £55', 'Per tyre, fitted and balanced, with the old one taken away.', 'Book tyres', 'Tyres'],
+  brakes: ['From £95', 'Front or rear pads, fitted. If the discs are worn we show you before changing them.', 'Book brakes', 'Brakes'],
+  battery: ['From £85', 'We test it free first, because it is sometimes just a loose connection.', 'Book a battery test', 'Battery'],
+  exhaust: ['From £70', 'Repair or replacement. Blowing, rattling or hanging low, bring it in.', 'Book exhaust', 'Exhaust'],
+  lights: ['From £8', 'Most bulbs are changed while you wait.', 'Book lights', 'Lights'],
+  unsure: ['£40 check', 'Tell us the noise, smell or warning light. We find the fault and give you a price to fix it.', 'Book a check', 'Not sure']
+};
+function pick(p) {
+  all('#parts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
+  all('.part').forEach(g => g.classList.toggle('on', g.dataset.p === p));
+  $('#read').innerHTML = '<strong>' + info[p][0] + '</strong>' + info[p][1];
+  $('#partbook').textContent = info[p][2];
+  $('#job').value = info[p][3];
+}
+all('#parts button, .part').forEach(b => b.addEventListener('click', () => pick(b.dataset.p)));
+pick('tyres'); $('#job').selectedIndex = 0;
+$('#partbook').addEventListener('click', () => { $('#job').value = info[$('#parts [aria-pressed=true]').dataset.p][3]; });
+$('#regform').addEventListener('submit', e => {
+  e.preventDefault(); $('#reg2').value = $('#reg').value.toUpperCase();
+  $('#book').scrollIntoView(); $('#enq [name=name]').focus({ preventScroll: true });
+});
+$('#exp').addEventListener('input', e => {
+  const [y, m, d] = e.target.value.split('-').map(Number); if (!y || y < 2000) return;
+  const last = new Date(Date.UTC(y, m - 1, 0)).getUTCDate();
+  const from = new Date(Date.UTC(y, m - 2, Math.min(d, last) + 1));
+  const f = x => x.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  $('#out').textContent = 'Come in from ' + f(from) + '. Your next MOT would still be due on ' + f(new Date(Date.UTC(y + 1, m - 1, Math.min(d, new Date(Date.UTC(y + 1, m, 0)).getUTCDate())))) + '.';
+});
+$('#enq').addEventListener('submit', e => { e.preventDefault(); $('#done').textContent = 'Demo only, so nothing was sent. On a live site this request would reach the garage.'; });
+</script>
+</body>
+</html>
