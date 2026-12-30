@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orrinshaw: building contractors in London</title>
+<meta name="description" content="Extensions, loft conversions, refurbishments and commercial fit-out. Work out an example programme for your project. Example website for a fictional building contractor.">
+<style>
+/* Drawn like a contractor's section: existing building in graphite, new work in red. */
+:root {
+  --ink: #2a2e31; --red: #c3271b; --pink: #f6dcd8; --sheet: #f0f2f1; --mid: #5c6468; --line: #cfd4d3; --white: #fff;
+  --head: "Franklin Gothic Medium", "ITC Franklin Gothic", "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --body: "Helvetica Neue", Helvetica, Arial, Roboto, sans-serif;
+  --pad: max(1.25rem, calc((100vw - 1240px) / 2 + 1.25rem));
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 500; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 4.3vw, 3.6rem); line-height: 1.04; letter-spacing: -.012em; }
+h2 { font-size: clamp(1.75rem, 2.8vw, 2.35rem); }
+h3 { font-size: 1.3rem; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
+.btn { display: inline-block; background: var(--red); color: var(--white); border: 0; padding: .8rem 1.4rem; text-decoration: none; cursor: pointer; font-family: var(--head); font-weight: 500; }
+.btn:hover { background: #9d1c12; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 var(--pad); min-height: 84px; }
+.name { font: 500 1.6rem/1 var(--head); text-decoration: none; display: flex; align-items: center; gap: .7rem; min-height: 44px; }
+.name svg { width: 26px; height: 26px; }
+.bar nav { display: flex; align-items: center; gap: 2rem; }
+.bar nav a { text-decoration: none; padding: .65rem 0; }
+.bar nav a:hover { text-decoration: underline; }
+.bar .tel { font-family: var(--head); }
+
+.pitch { display: grid; grid-template-columns: 7fr 5fr; gap: 1.2rem 5rem; align-items: end; padding: clamp(.8rem, 1.2vw, 1.4rem) var(--pad) clamp(1.5rem, 2.2vw, 2.2rem); }
+.pitch p { max-width: 44ch; }
+
+/* The drawing sheet */
+.sheet { background: var(--sheet); }
+.pick { display: flex; padding: 0 var(--pad); border-bottom: 1px solid var(--line); }
+.pick label { position: relative; cursor: pointer; }
+.pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pick span { display: block; padding: .8rem 0; margin-right: 2.6rem; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.pick label:hover span { border-color: var(--mid); }
+.pick input:checked + span { border-color: var(--red); color: var(--red); }
+.pick input:focus-visible + span { outline: 3px solid var(--red); outline-offset: -2px; }
+.draw { padding: 0 var(--pad); }
+.draw svg { display: block; width: 100%; height: auto; }
+.cut { fill: var(--ink); } .thin { fill: none; stroke: var(--ink); stroke-width: 1.4; } .far { fill: none; stroke: #8a9295; stroke-width: 1.2; }
+.room { fill: var(--white); } .glass { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+.w .cut, .w .room, .w .thin, .w .glass { transition: fill .2s, stroke .2s; }
+.w.on .cut { fill: var(--red); } .w.on .room { fill: var(--pink); } .w.on .thin, .w.on .glass { stroke: var(--red); }
+.key { display: flex; flex-wrap: wrap; gap: .3rem 2rem; padding: .9rem var(--pad) 1.4rem; font-size: 1rem; color: var(--mid); }
+.key span::before { content: ""; display: inline-block; width: 1.5rem; height: .6rem; background: var(--ink); margin-right: .6rem; }
+.key .new::before { background: var(--red); }
+
+/* Programme */
+.wrap { padding: clamp(3.5rem, 7vw, 6rem) var(--pad); }
+.prog { display: grid; grid-template-columns: 4fr 8fr; gap: 2.5rem 5rem; }
+.prog > div > p { margin-top: 1rem; }
+.field { display: block; font-family: var(--head); font-weight: 500; margin-bottom: .4rem; }
+input, select, textarea { width: 100%; border: 1px solid #7b8387; background: var(--white); padding: .7rem .8rem; min-height: 48px; }
+.area { margin-top: 1.6rem; }
+.area div { display: flex; align-items: center; gap: .7rem; } .area input { width: 8rem; font-size: 1.3rem; }
+.help { font-size: 1rem; color: var(--mid); margin-top: .5rem; }
+.area [aria-invalid=true] { border: 2px solid var(--red); }
+.answer { font: 500 clamp(1.9rem, 3.6vw, 2.9rem)/1.1 var(--head); margin-bottom: 1.6rem; }
+.gantt { border-top: 1px solid var(--ink); }
+.gantt li { display: grid; grid-template-columns: 15rem 1fr 7.5rem; gap: 1rem; align-items: center; border-bottom: 1px solid var(--line); padding: .7rem 0; }
+.gantt i { display: block; height: 14px; background: var(--ink); } .gantt .site i { background: var(--red); }
+.gantt b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prog .btn { margin-top: 1.6rem; }
+
+/* Services as a specification */
+.spec { background: var(--sheet); }
+.spec h2 { margin-bottom: 2.4rem; }
+.spec article { display: grid; grid-template-columns: 4fr 4fr 4fr; gap: .8rem 3rem; border-top: 1px solid var(--ink); padding: 1.5rem 0 2.3rem; }
+.spec article:last-child { padding-bottom: 0; }
+.spec li { padding: 0 0 .35rem; }
+
+.terms { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem 5rem; }
+.terms h2 + p { margin-top: 1rem; } .terms p + p { margin-top: .9rem; } .terms p { max-width: 58ch; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font: 500 1.3rem/1.2 var(--head); padding-bottom: .9rem; }
+th, td { text-align: left; font-weight: 400; padding: .75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { border-bottom-color: var(--ink); color: var(--mid); } td:last-child, thead th:last-child { text-align: right; white-space: nowrap; padding-left: 1rem; }
+tfoot th, tfoot td { border: 0; font-family: var(--head); font-weight: 500; }
+
+.contact { background: var(--ink); color: var(--white); }
+.contact .wrap { display: grid; grid-template-columns: 7fr 4fr; gap: 3rem 6rem; }
+.contact :focus-visible { outline-color: var(--white); }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.8rem; }
+form .wide { grid-column: 1 / -1; }
+form input, form select, form textarea { color: var(--ink); border-color: var(--white); }
+.done { background: var(--white); color: var(--ink); padding: .9rem 1rem; } .done:empty { display: none; }
+address { font-style: normal; } .side h3 { margin: 1.8rem 0 .4rem; } .side a { display: inline-block; padding: .55rem 0; }
+.side h2 { margin-bottom: 1.2rem; } .side th, .side td { border: 0; padding: .3rem 0; }
+footer { padding: 1.6rem var(--pad); display: flex; flex-wrap: wrap; gap: .3rem 2rem; justify-content: space-between; font-size: 1rem; color: var(--mid); }
+
+@media (max-width: 900px) {
+  .pitch, .prog, .terms, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+  .bar nav a:not(.tel) { display: none; }
+  .spec article { grid-template-columns: 1fr 1fr; } .spec h3 { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .bar { min-height: 72px; } .name { font-size: 1.35rem; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; padding-top: .3rem; padding-bottom: .5rem; }
+  .pick span { margin: 0; padding: .7rem 0; }
+  .gantt li { grid-template-columns: 1fr auto; gap: .5rem 1rem; } .gantt li > div { grid-column: 1 / -1; grid-row: 2; }
+  .spec article, form { grid-template-columns: minmax(0, 1fr); }
+  .btn { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="bar">
+    <a class="name" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M0 0h26v26H0z" fill="#2a2e31"/><path d="M6 6h14v14H6z" fill="#fff"/><path d="M13 6h7v7h-7z" fill="#c3271b"/></svg>Orrinshaw</a>
+    <nav aria-label="Main"><a href="#programme">Programme</a><a href="#services">Services</a><a href="#payment">Price and payment</a><a href="#contact">Contact</a><a class="tel" href="tel:+442079460167">020 7946 0167</a></nav>
+  </div>
+  <div class="pitch">
+    <h1>Building contractors for London homes and workplaces</h1>
+    <p>We build extensions and lofts, refurbish whole houses and fit out shops and offices. You get a fixed price and a week-by-week programme before we start.</p>
+  </div>
+</header>
+<main>
+<section class="sheet" aria-label="What we build">
+  <fieldset class="pick" id="pick" aria-label="Type of project">
+    <label><input type="radio" name="type" value="extension" checked><span>Rear extension</span></label>
+    <label><input type="radio" name="type" value="loft"><span>Loft conversion</span></label>
+    <label><input type="radio" name="type" value="refurb"><span>Refurbishment</span></label>
+    <label><input type="radio" name="type" value="fitout"><span>Commercial fit-out</span></label>
+  </fieldset>
+  <div class="draw">
+  <svg id="sec" viewBox="0 0 1200 440" role="img" aria-label="Section drawing through a London terraced house with a rear extension, a loft dormer and a small office building at the end of the garden">
+    <!-- ground -->
+    <path d="M0 384H190V378H262V384H706V380H880V384H1200" class="thin"/>
+    <path d="M0 384H190V378H262V440H0ZM262 384H1200V440H262Z" fill="#dde1e0"/>
+    <path d="M252 384h32v34h-32zM532 384h32v34h-32zM872 384h30v34h-30zM1118 384h30v34h-30z" class="cut"/>
+    <!-- street tree and garden -->
+    <g class="far"><path d="M120 384V268M120 316 96 284M120 300l26-30"/><circle cx="120" cy="222" r="56"/><circle cx="104" cy="236" r="30"/><circle cx="142" cy="206" r="28"/><path d="M796 380V300M796 336l-16-22M796 322l18-22"/><circle cx="796" cy="270" r="40"/><circle cx="808" cy="280" r="22"/><path d="M724 380v-54h36v54M742 326v54M848 380v-54h18v54"/></g>
+    <!-- house interior -->
+    <g class="w" data-p="refurb">
+      <path d="M264 150H552V218H452V226H552V296H452V304H552V376H264V304H376V296H264V226H376V218H264Z" class="room"/>
+      <g class="thin">
+        <path d="M282 322h52v54h-52zM292 332h32v44M290 322v-8h36v8"/>
+        <path d="M480 340h60M486 340v36M534 340v36M480 316h60v-10M500 316v-10M520 316v-10"/>
+        <path d="M284 268h64v28M284 250v46M284 280h64M284 268v-8h18v8M480 236v60M480 236h34v60"/>
+        <path d="M486 190h52c0 18-6 22-12 22h-28c-8 0-12-6-12-22zM290 164h40v54h-40zM310 164v54M306 190v6M314 190v6"/>
+        <path d="M378 376v-9h9v-9h9v-9h9v-9h9v-9h9v-9h9v-9h9v-9h9v-9M378 296v-8h9v-9h9v-9h9v-9h9v-9h9v-9h9v-9h9v-9h9M378 350l72-72M378 270l72-72"/>
+      </g>
+      <path d="M362 304h6v72h-6zM362 226h6v70h-6zM456 226h6v70h-6zM362 150h6v68h-6zM456 150h6v68h-6z" class="cut"/>
+    </g>
+    <!-- house shell -->
+    <path d="M252 142H264V166H252ZM252 206H264V240H252ZM252 284H264V318H252ZM252 362H264V384H252ZM552 142H564V166H552ZM552 206H564V240H552ZM552 284H564V312H552ZM252 376H564V384H252ZM252 296H376V304H252ZM452 296H564V304H452ZM252 218H376V226H252ZM452 218H564V226H452ZM252 142H564V150H252Z" class="cut"/>
+    <path d="M258 166v40M258 240v44M258 318v44M558 166v40M558 240v44" class="glass"/>
+    <!-- roof and loft -->
+    <g class="w" data-p="loft">
+      <path d="M264 142 402 60H552V142Z" class="room"/>
+      <path d="M240 148 396 52 402 60 256 150ZM394 52H568V62H394ZM552 60H564V80H552ZM552 122H564V142H552ZM264 138H552V142H264Z" class="cut"/>
+      <path d="M558 80v42" class="glass"/>
+      <path d="M300 109 336 87" class="glass"/>
+      <g class="thin"><path d="M352 100v42M456 62v80M472 118h70v24M472 106v36M472 130h70M472 118v-6h16v6M378 142v-8h8v-9h9v-9h9v-9"/></g>
+    </g>
+    <path d="M404 52V20h40v32" fill="#f0f2f1" class="thin"/><path d="M410 20v-9h10v9M428 20v-9h10v9" class="thin"/>
+    <!-- extension -->
+    <g class="w" data-p="extension">
+      <path d="M564 312H692V376H564ZM552 312H564V376H552Z" class="room"/>
+      <path d="M680 384h26v30h-26zM552 300H608V312H552ZM648 300H706V312H648ZM564 376H706V384H564ZM692 312H704V318H692Z" class="cut"/>
+      <path d="M604 300v-9h48v9M610 294h36M696 318v58M700 318v58" class="glass"/>
+      <g class="thin"><path d="M584 348h64M592 348v28M640 348v28M574 356v20M574 362h10v14M658 356v20M658 362h-10M616 312v14M608 332a8 6 0 0 1 16 0z"/></g>
+    </g>
+    <!-- office building -->
+    <g class="w" data-p="fitout">
+      <path d="M884 306H1136V376H884ZM884 222H1136V298H884Z" class="room"/>
+      <g class="thin"><path d="M900 350h52M906 350v26M946 350v26M916 350v-16h24v16M974 350h52M980 350v26M1020 350v26M990 350v-16h24v16M900 270h84M910 270v28M974 270v28M898 276v22M986 276v22M1068 240v58M1068 240h54v58M1086 240v58M1104 240v58M1068 260h54M1068 280h54M1066 322h54v54M1084 340h18v36"/><path d="M912 306v8h30v-8M986 306v8h30v-8M906 222v8h30v-8M962 222v8h30v-8"/></g>
+      <path d="M1046 306h6v70h-6zM1010 222h6v76h-6z" class="cut"/>
+    </g>
+    <path d="M872 210H884V232H872ZM872 278H884V314H872ZM872 366H884V384H872ZM1136 210H1148V232H1136ZM1136 278H1148V384H1136ZM872 298H1148V306H872ZM872 376H1148V384H872ZM864 212H1156V222H864ZM864 200h8v12h-8zM1148 200h8v12h-8z" class="cut"/>
+    <path d="M878 232v46M878 314v52M1142 232v46" class="glass"/>
+    <!-- people for scale -->
+    <g fill="#5c6468"><circle cx="212" cy="342" r="4.6"/><path d="M206 349h12l2 15-3 1-1 13h-3l-1-11-1 11h-3l-1-13-3-1z"/></g>
+    <g font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#5c6468"><text x="584" y="106">Loft</text><text x="584" y="191">Second floor</text><text x="584" y="268">First floor</text><text x="22" y="410">Street</text><text x="768" y="410">Garden</text></g>
+  </svg></div>
+  <p class="key"><span>Existing building</span><span class="new" id="keynew">New work: rear extension</span></p>
+</section>
+
+<section class="wrap prog" id="programme" aria-labelledby="pg">
+  <div>
+    <h2 id="pg">How long will it take?</h2>
+    <p>Choose a project type and enter the floor area. This gives an example programme, from first survey to handover.</p>
+    <div class="area"><label class="field" for="ptype">Project type</label><select id="ptype"><option value="extension">Rear extension</option><option value="loft">Loft conversion</option><option value="refurb">Refurbishment</option><option value="fitout">Commercial fit-out</option></select></div>
+    <div class="area"><label class="field" for="m2">Floor area being built or refurbished</label>
+      <div><input id="m2" type="number" inputmode="decimal" min="6" max="100" step="any" value="25" aria-describedby="m2h"><span>square metres</span></div>
+      <p class="help" id="m2h"></p></div>
+  </div>
+  <div>
+    <p class="answer" id="answer" role="status"></p>
+    <ol class="gantt" id="gantt"></ol>
+    <p class="help">Example only. A real programme depends on the survey, planning decisions, neighbours' party wall agreements and how long materials take to arrive.</p>
+    <a class="btn" id="addit" href="#contact">Add this to an enquiry</a>
+  </div>
+</section>
+
+<section class="spec" id="services" aria-labelledby="sv"><div class="wrap">
+  <h2 id="sv">What we take on</h2>
+  <article><h3>Extensions</h3><p>Single and two-storey rear extensions, side returns and wraparounds on terraced and semi-detached houses.</p><ul><li>Foundations, drainage and steelwork</li><li>Brickwork matched to the house</li><li>Rooflights, glazing and doors</li></ul></article>
+  <article><h3>Loft conversions</h3><p>Rear dormers, mansards and hip-to-gable conversions, with the stairs planned first because they decide the layout below.</p><ul><li>Structural floor and roof steels</li><li>Fire doors and protected stairs</li><li>Bathrooms and fitted storage</li></ul></article>
+  <article><h3>Refurbishments</h3><p>Whole houses and flats, including period buildings. We can phase the work so that part of the house stays usable.</p><ul><li>Rewiring, plumbing and heating</li><li>Plastering, joinery and floors</li><li>Kitchens and bathrooms</li></ul></article>
+  <article><h3>Commercial fit-out</h3><p>Shops, clinics, studios and offices. Noisy work can be done out of hours where the building or landlord asks for it.</p><ul><li>Partitions, ceilings and lighting</li><li>Data, power and air conditioning</li><li>Landlord consent drawings</li></ul></article>
+</div></section>
+
+<section class="wrap terms" id="payment" aria-labelledby="py">
+  <div><h2 id="py">A fixed price, paid in stages</h2>
+    <p>We price from drawings and a site survey, and list every item so you can see what is included and what is not.</p>
+    <p>You pay when each stage is finished and you have walked round it with the site manager. If you change something, we give you the cost and the extra days in writing before we do it.</p>
+    <p>One site manager runs your job from the first day to the last and sends you an update every Friday.</p></div>
+  <table>
+    <caption>Example payment schedule for a rear extension</caption>
+    <thead><tr><th scope="col">When this is complete</th><th scope="col">You pay</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Contract signed and start date booked</th><td>10%</td></tr>
+    <tr><th scope="row">Foundations and drainage</th><td>20%</td></tr>
+    <tr><th scope="row">Walls, steelwork and roof</th><td>25%</td></tr>
+    <tr><th scope="row">Windows, doors, wiring and pipework</th><td>20%</td></tr>
+    <tr><th scope="row">Plastering, kitchen and floors</th><td>20%</td></tr>
+    <tr><th scope="row">Snagging list cleared</th><td>5%</td></tr></tbody>
+    <tfoot><tr><th scope="row">Total</th><td>100%</td></tr></tfoot>
+  </table>
+</section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div><h2>Tell us about the project</h2>
+    <form id="f">
+      <label><span class="field">Name</span><input autocomplete="name" required></label>
+      <label><span class="field">Phone or email</span><input required></label>
+      <label><span class="field">Postcode of the property</span><input autocomplete="postal-code"></label>
+      <label><span class="field">Do you have drawings?</span><select><option>Not yet</option><option>Yes, early sketches</option><option>Yes, with planning permission</option></select></label>
+      <label class="wide"><span class="field">What would you like built?</span><textarea id="brief" rows="4" required></textarea></label>
+      <p class="wide">This form is a demo. Nothing you type is sent or saved.</p>
+      <div class="wide"><button class="btn">Send enquiry</button></div>
+      <p class="wide done" id="done" role="status"></p>
+    </form></div>
+  <div class="side"><h2>Office</h2>
+    <address>Unit 6, Placeholder Works, Sample Street, Exampleton, London&nbsp;E0&nbsp;0BB</address>
+    <h3>Contact</h3><a href="tel:+442079460167">020 7946 0167</a><br><a href="mailto:office@orrinshaw.example.com">office@orrinshaw.example.com</a>
+    <h3>Hours</h3><table><tr><th scope="row">Monday to Friday</th><td>7.30am to 5pm</td></tr><tr><th scope="row">Saturday and Sunday</th><td>Closed</td></tr></table></div>
+</div></section>
+</main>
+<footer><p>Orrinshaw</p><p>This is an example website for a fictional business. Its figures, address and phone number are made up.</p></footer>
+<script>
+const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s);
+// Example figures: weeks before site, then site weeks = base + rate x area, shared between stages.
+const T = {
+  extension: { n: 'rear extension', a: 25, min: 6, max: 100, pre: 12, base: 9, rate: .2, st: [['Foundations and drainage', .22], ['Walls, steelwork and roof', .33], ['Wiring, pipework and plaster', .25], ['Kitchen, floors and finishes', .2]] },
+  loft: { n: 'loft conversion', a: 30, min: 10, max: 80, pre: 8, base: 6, rate: .12, st: [['Scaffold, steels and floor', .28], ['Dormer, roof and windows', .27], ['Stairs, wiring and plaster', .27], ['Bathroom and finishes', .18]] },
+  refurb: { n: 'refurbishment', a: 110, min: 30, max: 300, pre: 5, base: 8, rate: .11, st: [['Strip-out and structure', .22], ['Wiring, plumbing and heating', .28], ['Plaster, joinery and floors', .3], ['Kitchen, bathrooms and paint', .2]] },
+  fitout: { n: 'commercial fit-out', a: 150, min: 20, max: 600, pre: 4, base: 4, rate: .045, st: [['Strip-out and setting out', .15], ['Partitions and ceilings', .3], ['Power, data and air con', .3], ['Finishes and furniture', .25]] }
+};
+let type = 'extension', summary = '';
+const wks = n => n + (n === 1 ? ' week' : ' weeks'), narrow = matchMedia('(max-width: 620px)');
+function view() { $('#sec').setAttribute('viewBox', !narrow.matches ? '0 0 1200 440' : type === 'fitout' ? '740 70 440 360' : '232 4 500 420'); }
+function choose(t) {
+  type = t; const d = T[t];
+  $('#ptype').value = t; $(`#pick [value=${t}]`).checked = true;
+  all('.w').forEach(g => g.classList.toggle('on', g.dataset.p === t));
+  $('#keynew').textContent = 'New work: ' + d.n;
+  $('#m2').min = d.min; $('#m2').max = d.max; $('#m2').value = d.a;
+  $('#m2h').textContent = `Between ${d.min} and ${d.max.toLocaleString('en-GB')} for this type of project.`;
+  view(); plan();
+}
+function plan() {
+  const d = T[type], v = $('#m2').value, a = parseFloat(v), ok = a >= d.min && a <= d.max;
+  $('#m2').setAttribute('aria-invalid', !ok); $('#gantt').hidden = $('#addit').hidden = !ok; $('#gantt').style.display = ok ? '' : 'none'; $('#addit').style.display = ok ? '' : 'none';
+  if (!ok) { summary = ''; $('#answer').textContent = `Enter an area between ${d.min} and ${d.max.toLocaleString('en-GB')} square metres to see a programme.`; return; }
+  const site = Math.round(d.base + d.rate * a), lo = Math.round(site * .9), hi = Math.round(site * 1.2);
+  let used = 0, cum = 0; const rows = [['Survey and fixed price', 3], ['Drawings and approvals', d.pre]];
+  d.st.forEach(([n, s], i) => { cum += s; const to = Math.min(site - (d.st.length - 1 - i), Math.max(used + 1, Math.round(site * cum))), w = to - used; used = to; rows.push([n, w, 1]); });
+  const total = rows.reduce((s, r) => s + r[1], 0); let at = 0;
+  $('#gantt').innerHTML = rows.map(([n, w, s]) => { const h = `<li class="${s ? 'site' : ''}"><span>${n}</span><div><i style="margin-left:${at / total * 100}%;width:${w / total * 100}%"></i></div><b>${wks(w)}</b></li>`; at += w; return h; }).join('');
+  $('#answer').textContent = `${lo} to ${hi} weeks on site, after about ${3 + d.pre} weeks of preparation`;
+  summary = `${d.n[0].toUpperCase() + d.n.slice(1)}, about ${a.toLocaleString('en-GB')} square metres. The website's example programme was ${lo} to ${hi} weeks on site.`;
+}
+all('#pick input').forEach(i => i.addEventListener('change', () => choose(i.value)));
+$('#ptype').addEventListener('change', e => choose(e.target.value));
+$('#m2').addEventListener('input', plan);
+narrow.addEventListener('change', view);
+$('#addit').addEventListener('click', () => { $('#brief').value = summary; });
+$('#f').addEventListener('submit', e => { e.preventDefault(); $('#done').textContent = 'Demo only, so nothing was sent. On a live site this enquiry would reach the office.'; });
+choose('extension');
+</script>
+</body>
+</html>

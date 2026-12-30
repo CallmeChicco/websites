@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pellworth Accountants: accounts, tax, payroll and VAT</title>
+<meta name="description" content="Accounts, tax returns, payroll and VAT for sole traders and limited companies. See which UK filing dates apply to you. Example website for a fictional accountancy practice.">
+<style>
+/* A working page, not a brochure: the firm's index down the side, the client's year in the middle. */
+:root {
+  --navy: #12284a; --blue: #2156c4; --tint: #edf2fa; --rule: #cdd7e6; --soft: #51607a; --white: #fff;
+  --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans", "Helvetica Neue", sans-serif;
+  --gap: clamp(1.25rem, 5vw, 4.5rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--navy); font: 400 1.0625rem/1.6 var(--sans); display: grid; grid-template-columns: 272px minmax(0, 1fr); }
+h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; border: 0; } ul, ol { list-style: none; }
+h1, h2, h3 { line-height: 1.18; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
+h1 { font-size: clamp(1.95rem, 3.1vw, 2.6rem); } h2 { font-size: clamp(1.55rem, 2.3vw, 1.95rem); } h3 { font-size: 1.15rem; letter-spacing: 0; }
+a { color: var(--blue); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.btn { display: inline-block; background: var(--blue); color: var(--white); border: 0; border-radius: 4px; padding: .7rem 1.3rem; min-height: 46px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #17419a; }
+
+/* Side index */
+.side { background: var(--navy); color: var(--white); }
+.side > div { position: sticky; top: 0; height: 100vh; min-height: 520px; padding: 2.2rem 2rem; display: flex; flex-direction: column; }
+.side a { color: inherit; } .side :focus-visible { outline-color: var(--white); }
+.name { text-decoration: none; font-size: 1.45rem; font-weight: 600; line-height: 1.2; } .name span { display: block; font-weight: 400; }
+.side nav { margin-top: 2.6rem; display: grid; }
+.side nav a { text-decoration: none; padding: .6rem 0; border-bottom: 1px solid #35496b; }
+.side nav a:hover { text-decoration: underline; }
+.reach { margin-top: auto; } .reach a { display: inline-block; padding: .4rem 0; } .reach .tel { font-size: 1.3rem; font-weight: 600; text-decoration: none; }
+
+section { padding: clamp(2.8rem, 5vw, 4.4rem) var(--gap); } section > * { max-width: 940px; }
+section + section { border-top: 1px solid var(--rule); }
+.lede { margin-top: .8rem; max-width: 62ch; }
+
+/* The year */
+.year { padding-top: clamp(1.8rem, 3.4vw, 2.6rem); }
+.ask { background: var(--tint); margin-top: 1.7rem; padding: 1.3rem 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem 2.6rem; border-radius: 4px; }
+.ask legend, .lab { font-weight: 600; display: block; margin-bottom: .35rem; padding: 0; }
+.seg { display: flex; } .seg label { position: relative; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: .6rem 1.05rem; border: 1px solid var(--navy); background: var(--white); } .seg label + label span { border-left: 0; }
+.seg label:first-child span { border-radius: 4px 0 0 4px; } .seg label:last-child span { border-radius: 0 4px 4px 0; }
+.seg input:checked + span { background: var(--navy); color: var(--white); } .seg input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.checks { display: flex; flex-wrap: wrap; gap: 0 1.8rem; } .checks label { display: flex; align-items: center; gap: .6rem; min-height: 46px; cursor: pointer; }
+.checks input { width: 1.2rem; height: 1.2rem; accent-color: var(--blue); margin: 0; flex: none; }
+.more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem 2.6rem; } .more:not(:has(> :not([hidden]))) { display: none; }
+.ask select { min-height: 46px; border: 1px solid var(--navy); border-radius: 4px; background: var(--white); padding: .4rem .7rem; max-width: 100%; }
+.strip { display: grid; grid-template-columns: repeat(13, 1fr); margin-top: 1.8rem; border-left: 1px solid var(--rule); }
+.strip li { border-right: 1px solid var(--rule); text-align: center; font-size: 1rem; min-width: 0; }
+.strip div { height: 62px; position: relative; background: var(--white); border-top: 1px solid var(--rule); border-bottom: 2px solid var(--navy); }
+.strip i { position: absolute; bottom: 0; width: 5px; height: 40px; margin-left: -2.5px; background: var(--blue); }
+.strip span { display: block; padding-top: .3rem; } .strip span span { display: inline; }
+.dates { width: 100%; border-collapse: collapse; margin-top: 1.4rem; }
+th, td { text-align: left; vertical-align: top; font-weight: 400; padding: .72rem 1.4rem .72rem 0; border-bottom: 1px solid var(--rule); }
+thead th { color: var(--soft); border-bottom: 1px solid var(--navy); padding-top: 0; }
+.dates tbody th { font-weight: 600; white-space: nowrap; width: 11.5rem; font-variant-numeric: tabular-nums; } .dates td:last-child { width: 11rem; padding-right: 0; }
+.small { font-size: 1rem; color: var(--soft); margin-top: 1rem; max-width: 74ch; }
+
+.work { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 4rem; margin-top: 2rem; } .work p { margin-top: .4rem; }
+.fees { width: 100%; border-collapse: collapse; margin-top: 1.8rem; font-variant-numeric: tabular-nums; }
+.fees thead th { color: var(--navy); font-weight: 600; } .fees th:not(:first-child), .fees td { width: 22%; } .fees .price td { font-size: 1.5rem; font-weight: 600; line-height: 1.2; } .fees .price small { font-size: 1rem; font-weight: 400; display: block; margin-top: .2rem; }
+.fees .price th { vertical-align: middle; }
+.move { margin-top: 1.8rem; } .move li { display: grid; grid-template-columns: 11.5rem 1fr; gap: .2rem 1.4rem; padding: .9rem 0; border-top: 1px solid var(--rule); } .move b { font-weight: 600; }
+
+.touch { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem 4.5rem; background: var(--tint); }
+form { display: grid; gap: 1rem; margin-top: 1.4rem; }
+form label { font-weight: 600; display: grid; gap: .3rem; } form input, form select, form textarea { font-weight: 400; width: 100%; min-height: 46px; border: 1px solid var(--soft); border-radius: 4px; background: var(--white); padding: .6rem .75rem; }
+form .btn { justify-self: start; } .done { background: var(--navy); color: var(--white); padding: .8rem 1rem; } .done:empty { display: none; }
+address { font-style: normal; margin: .5rem 0 1.6rem; } .touch h3 + a { margin-top: .2rem; } .touch div a:not(.btn) { display: inline-block; padding: .55rem 0; } .touch h3:not(:first-of-type) { margin-top: 1.2rem; } .touch h2 + h3 { margin-top: 1.4rem; }
+footer { padding: 1.5rem var(--gap); font-size: 1rem; color: var(--soft); }
+
+@media (max-width: 1020px) {
+  body { display: block; }
+  .side > div { position: static; height: auto; min-height: 0; padding: .9rem var(--gap); flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; }
+  .side nav, .reach p, .reach .mail { display: none; } .reach { margin: 0; } .reach .tel { font-size: 1.1rem; padding: .6rem 0; white-space: nowrap; }
+  .name { font-size: 1.2rem; }
+}
+@media (max-width: 760px) {
+  .ask { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1.1rem 1.2rem; } .ask > *, .more > * { min-width: 0; }
+  .seg label { flex: 1; text-align: center; } .seg span { padding-inline: .4rem; }
+  .checks { display: block; }
+  .strip span span { display: none; } .strip div { height: 48px; } .strip i { height: 30px; width: 4px; margin-left: -2px; }
+  .dates thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .dates tr { display: block; padding: .8rem 0; border-bottom: 1px solid var(--rule); } .dates tbody th, .dates tbody td { display: block; border: 0; padding: 0; width: auto !important; } .dates td:last-child { color: var(--soft); }
+  .work, .touch { grid-template-columns: minmax(0, 1fr); } .move li { grid-template-columns: 1fr; }
+  .fees thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .fees, .fees tbody { display: block; } .fees tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--rule); } .fees tbody th { display: block; font-weight: 600; padding: 0 0 .3rem; border: 0; }
+  .fees td { display: flex; justify-content: space-between; gap: 1rem; width: auto !important; padding: .15rem 0; border: 0; text-align: right; } .fees td::before { content: attr(data-l); color: var(--soft); font-size: 1.0625rem; font-weight: 400; text-align: left; }
+  .fees .price td { font-size: 1.2rem; } .fees .price small { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="side" id="top"><div>
+  <a class="name" href="#top">Pellworth <span>Accountants</span></a>
+  <nav aria-label="Main"><a href="#dates">Your filing dates</a><a href="#work">What we do</a><a href="#fees">Fees</a><a href="#switch">Changing accountant</a><a href="#contact">Contact</a></nav>
+  <div class="reach"><p>Monday to Friday, 9am to 5.30pm</p><a class="tel" href="tel:+442079460129">020 7946 0129</a><br class="mail"><a class="mail" href="mailto:hello@pellworth.example.com">Email the office</a></div>
+</div></header>
+<main>
+<section class="year" id="dates">
+  <h1>Accounts, tax and payroll for small London businesses</h1>
+  <p class="lede">We keep the books straight and file on time. Start by seeing what you have to file over the next 12 months.</p>
+  <form class="ask" id="ask" aria-label="Find your filing dates">
+    <fieldset><legend>Your business</legend><div class="seg">
+      <label><input type="radio" name="kind" value="sole"><span>Sole trader</span></label><label><input type="radio" name="kind" value="ltd" checked><span>Limited company</span></label></div></fieldset>
+    <fieldset><legend>Which of these apply?</legend><div class="checks">
+      <label><input type="checkbox" id="vat" checked>VAT registered</label><label><input type="checkbox" id="pay">Employs staff</label><label id="mtdl"><input type="checkbox" id="mtd">Making Tax Digital for Income Tax</label></div></fieldset>
+    <div class="more">
+      <div id="yeb"><label class="lab" for="ye">Company year ends on the last day of</label><select id="ye"></select></div>
+      <div id="vqb"><label class="lab" for="vq">VAT quarters end in</label><select id="vq"><option value="2">Mar, Jun, Sep, Dec</option><option value="0">Jan, Apr, Jul, Oct</option><option value="1">Feb, May, Aug, Nov</option></select></div>
+    </div>
+  </form>
+  <ol class="strip" id="strip" aria-hidden="true"></ol>
+  <p class="small" id="count" role="status"></p>
+  <table class="dates"><thead><tr><th scope="col">Due by</th><th scope="col">What</th><th scope="col">Goes to</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="small" id="foot"></p>
+  <p class="small">These are the standard UK dates for an established business and a general guide, not advice. A company's first year, a changed year end or a different VAT scheme can move them.</p>
+</section>
+
+<section id="work"><h2>What we do</h2><div class="work">
+  <div><h3>Year-end accounts</h3><p>We prepare your accounts, go through them with you in plain terms, then file them with Companies House and HMRC.</p></div>
+  <div><h3>Tax returns</h3><p>Self Assessment for sole traders, partners, landlords and directors, and Corporation Tax for companies. You see the bill well before it is due.</p></div>
+  <div><h3>Payroll</h3><p>Payslips, workplace pension contributions, starters and leavers. We report each payday to HMRC and tell you what to pay.</p></div>
+  <div><h3>VAT</h3><p>Registration, the right scheme for your trade, and quarterly returns sent from your bookkeeping software.</p></div>
+  <div><h3>Bookkeeping</h3><p>Send us photos of receipts or connect your bank feed. We match everything monthly and ask about anything unclear.</p></div>
+  <div><h3>Starting up</h3><p>Sole trader or company, what to register for and when, and how to pay yourself. One meeting usually settles it.</p></div>
+</div></section>
+
+<section id="fees"><h2>Fees</h2><p class="lede">You pay the same amount each month and it covers the calls and emails in between. These are example fees, before VAT.</p>
+  <table class="fees">
+    <thead><tr><th scope="col">Included each month</th><th scope="col">Sole trader</th><th scope="col">Limited company</th><th scope="col">Company with staff</th></tr></thead>
+    <tbody>
+    <tr class="price"><th scope="row">Monthly fee</th><td data-l="Sole trader">£45</td><td data-l="Limited company">£140</td><td data-l="Company with staff">£230</td></tr>
+    <tr><th scope="row">Year-end accounts</th><td data-l="Sole trader">Included</td><td data-l="Limited company">Included</td><td data-l="Company with staff">Included</td></tr>
+    <tr><th scope="row">Tax return</th><td data-l="Sole trader">Personal</td><td data-l="Limited company">Company, one director</td><td data-l="Company with staff">Company, two directors</td></tr>
+    <tr><th scope="row">VAT returns</th><td data-l="Sole trader">£25 extra</td><td data-l="Limited company">Included</td><td data-l="Company with staff">Included</td></tr>
+    <tr><th scope="row">Payroll</th><td data-l="Sole trader">£20 extra</td><td data-l="Limited company">Director only</td><td data-l="Company with staff">Up to 10 people</td></tr>
+    <tr><th scope="row">Monthly bookkeeping</th><td data-l="Sole trader">£60 extra</td><td data-l="Limited company">£90 extra</td><td data-l="Company with staff">£120 extra</td></tr>
+    </tbody></table></section>
+
+<section id="switch"><h2>Changing accountant</h2><p class="lede">You can move at any point in the year. You tell your current accountant you are leaving and we do the rest.</p>
+  <ol class="move">
+    <li><b>First call</b><span>Twenty minutes to go through the business, what you file now and anything overdue. You get a written fee the same week.</span></li>
+    <li><b>Handover</b><span>We check your identity, as every accountant must, then ask your old firm for past accounts and records.</span></li>
+    <li><b>Authorisation</b><span>You approve us as your agent with HMRC, so we can file for you and see your deadlines.</span></li>
+    <li><b>First review</b><span>We check the last set of accounts and returns, fix what needs fixing and send you a list of dates for the year.</span></li>
+  </ol></section>
+
+<section class="touch" id="contact">
+  <div><h2>Ask for a first call</h2>
+    <form id="f"><label>Name<input autocomplete="name" required></label><label>Phone or email<input required></label>
+      <label>Type of business<select id="biz"><option>Sole trader</option><option selected>Limited company</option><option>Partnership</option><option>Not started yet</option></select></label>
+      <label>What do you need help with?<textarea rows="4"></textarea></label>
+      <p>This form is a demo. Nothing you type is sent or saved.</p><button class="btn">Request a call</button><p class="done" id="done" role="status"></p></form></div>
+  <div><h2>Office</h2><h3>Address</h3><address>Second floor, 14 Specimen Street, Exampleton, London&nbsp;E0&nbsp;0CC</address>
+    <h3>Phone and email</h3><a href="tel:+442079460129">020 7946 0129</a><br><a href="mailto:hello@pellworth.example.com">hello@pellworth.example.com</a>
+    <h3>Hours</h3><p>Monday to Friday, 9am to 5.30pm</p></div>
+</section>
+<footer><p>This is an example website for a fictional business. Its fees, address and phone number are made up.</p></footer>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+$('#ye').innerHTML = M.map((m, i) => `<option value="${i}"${i === 2 ? ' selected' : ''}>${m}</option>`).join('');
+const now = new Date(), start = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())), end = new Date(Date.UTC(now.getFullYear() + 1, now.getMonth(), now.getDate()));
+const day = (y, m, d) => new Date(Date.UTC(y, m, d)), last = (y, m) => day(y, m + 1, 0);
+const HM = 'HMRC', CH = 'Companies House';
+function draw() {
+  const ltd = $('[name=kind]:checked').value === 'ltd', out = [], y0 = start.getUTCFullYear();
+  $('#yeb').hidden = !ltd; $('#mtdl').hidden = ltd; $('#mtdl').style.display = ltd ? 'none' : ''; $('#vqb').hidden = !$('#vat').checked;
+  const add = (d, what, to) => { if (d >= start && d < end) out.push([d, what, to]); };
+  for (let y = y0 - 2; y <= y0 + 1; y++) {
+    if (ltd) { const m = +$('#ye').value, name = last(y, m).getUTCDate() + ' ' + M[m] + ' ' + y;
+      add(last(y, m + 9), 'Annual accounts for the year to ' + name, CH);
+      add(day(y, m + 10, 1), 'Pay Corporation Tax for the year to ' + name, HM);
+      add(last(y, m + 12), 'Company Tax Return for the year to ' + name, HM);
+    } else {
+      add(day(y, 0, 31), `Self Assessment return for ${y - 2} to ${y - 1}, and pay the tax owed`, HM);
+      add(day(y, 6, 31), 'Second payment on account, if you make them', HM);
+      if ($('#mtd').checked) [[1, 7], [4, 7], [7, 7], [10, 7]].forEach(([m, d]) => add(day(y, m, d), 'Quarterly update of income and expenses', HM));
+    }
+    if ($('#vat').checked) for (let q = +$('#vq').value; q < 12; q += 3) add(day(y, q + 2, 7), `VAT return and payment for the quarter to the end of ${M[q]}`, HM);
+    if ($('#pay').checked) add(day(y, 4, 31), 'P60s to everyone employed on 5 April', 'Your staff');
+  }
+  out.sort((a, b) => a[0] - b[0]);
+  const f = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  $('#rows').innerHTML = ($('#pay').checked ? `<tr><th scope="row">Each payday</th><td>Payroll report, on or before the day you pay staff</td><td>HMRC</td></tr><tr><th scope="row">22nd, monthly</th><td>Pay PAYE tax and National Insurance electronically</td><td>HMRC</td></tr>` : '') + out.map(([d, w, t]) => `<tr><th scope="row">${f(d)}</th><td>${w}</td><td>${t}</td></tr>`).join('');
+  let s = ''; for (let i = 0; i < 13; i++) { const a = day(y0, start.getUTCMonth() + i, 1), len = last(a.getUTCFullYear(), a.getUTCMonth()).getUTCDate(), n = M[a.getUTCMonth()];
+    s += `<li><div>${out.filter(o => o[0].getUTCFullYear() === a.getUTCFullYear() && o[0].getUTCMonth() === a.getUTCMonth()).map(o => `<i style="left:${Math.min(94, Math.max(6, o[0].getUTCDate() / len * 100))}%"></i>`).join('')}</div><span>${n[0]}<span>${n.slice(1, 3)}</span></span></li>`; }
+  $('#strip').innerHTML = s;
+  $('#count').textContent = `${out.length} dated ${out.length === 1 ? 'deadline' : 'deadlines'} between now and ${f(end)}${$('#pay').checked ? ', plus payroll every payday' : ''}.`;
+  $('#foot').textContent = ltd ? 'Companies also file a confirmation statement with Companies House at least once a year. Its date depends on when the company was set up.'
+    : 'Making Tax Digital for Income Tax applies from April 2026 if your self-employment and property income was over £50,000 in 2024 to 2025, and from April 2027 if it was over £30,000 in 2025 to 2026.';
+}
+$('#ask').addEventListener('change', draw); $('#ask').addEventListener('submit', e => e.preventDefault()); draw();
+document.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', () => { $('#biz').selectedIndex = r.value === 'ltd' ? 1 : 0; }));
+$('#f').addEventListener('submit', e => { e.preventDefault(); $('#done').textContent = 'Demo only, so nothing was sent. On a live site this request would reach the office.'; });
+</script>
+</body>
+</html>

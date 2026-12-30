@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tavisholm: letting and property management in London</title>
+<meta name="description" content="Lettings and property management for London landlords and tenants. Work out your monthly income after fees. Example website for a fictional letting agent.">
+<style>
+/* A quiet London terrace: pale sky, white stucco, dark painted doors. */
+:root {
+  --plum: #3b2340; --sky: #e6edf1; --brass: #7d5f16; --text: #2f2433; --soft: #645a68; --rule: #d8d2da; --white: #fff;
+  --serif: Constantia, "Iowan Old Style", Charter, "Bitstream Charter", "Noto Serif", Georgia, serif;
+  --sans: "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pad: max(1.25rem, calc((100vw - 1140px) / 2));
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--text); font: 400 1.0625rem/1.65 var(--sans); }
+h1, h2, h3, p, ul, dl, dd, fieldset, legend { margin: 0; padding: 0; border: 0; } ul { list-style: none; }
+h1, h2, h3, .name, .net b { font-family: var(--serif); font-weight: 400; color: var(--plum); line-height: 1.15; text-wrap: balance; font-variant-numeric: lining-nums; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.08; letter-spacing: -.015em; } h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); } h3 { font-size: 1.45rem; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.btn { display: inline-block; background: var(--plum); color: var(--white); border: 1px solid var(--plum); border-radius: 2px; padding: .75rem 1.6rem; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #573760; } .btn.alt { background: none; color: var(--plum); } .btn.alt:hover { background: var(--white); }
+
+.hero { background: var(--sky); text-align: center; overflow: hidden; }
+.bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 1.1rem var(--pad); }
+.bar nav { display: flex; gap: 1.8rem; } .bar a { text-decoration: none; padding: .6rem 0; } .bar nav a:hover, .bar .tel:hover { text-decoration: underline; }
+.bar .tel { justify-self: end; } .name { font-size: 1.9rem; letter-spacing: -.01em; }
+.pitch { padding: clamp(2rem, 4vw, 3.4rem) 1.25rem clamp(2.2rem, 4vw, 3.2rem); }
+.pitch h1 { max-width: 19ch; margin: auto; } .pitch p { max-width: 54ch; margin: 1.1rem auto 1.6rem; text-wrap: balance; }
+.go { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.street { display: block; width: 100%; height: clamp(250px, 29vw, 420px); }
+
+section { padding: clamp(3.5rem, 7vw, 6rem) var(--pad); }
+.homes ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2.2rem; }
+.homes li > svg { display: block; width: 100%; background: var(--sky); margin-bottom: 1.1rem; }
+.wall { fill: #fff; stroke: var(--plum); stroke-width: 6; } .in { fill: none; stroke: var(--plum); stroke-width: 4; } .gap { stroke: #fff; stroke-width: 7; fill: none; }
+.ln { fill: none; stroke: #7d7084; stroke-width: 1; } .gl { stroke: #fff; stroke-width: 3.6; }
+.homes text { font: 11px var(--sans); fill: var(--text); text-anchor: middle; }
+.homes dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem 1rem; margin: .7rem 0 .4rem; } .homes dd { text-align: right; font-variant-numeric: tabular-nums; } .homes dt { color: var(--soft); }
+.homes li a { display: inline-block; padding: .55rem 0; color: var(--plum); } .homes .after { margin-top: 1.8rem; color: var(--soft); max-width: 72ch; }
+
+/* Landlord statement */
+.land { background: var(--plum); color: var(--white); } .land h2 { color: var(--white); } .land :focus-visible { outline-color: var(--white); }
+.land > div { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; }
+.land .intro { margin: 1rem 0 1.8rem; }
+fieldset { margin-bottom: 1.4rem; } legend, .lab { display: block; margin-bottom: .4rem; }
+.lvl { display: flex; gap: .8rem; padding: .7rem 0; border-top: 1px solid #6d5673; cursor: pointer; } .lvl:last-child { border-bottom: 1px solid #6d5673; }
+.lvl input { width: 1.25rem; height: 1.25rem; margin: .25rem 0 0; accent-color: #e9d8a6; flex: none; } .lvl span { flex: 1; } .lvl b { font-weight: 600; display: block; } .lvl em { font-style: normal; white-space: nowrap; }
+.nums { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; align-items: end; }
+.nums input, form input, form select, form textarea { width: 100%; min-height: 48px; border: 1px solid var(--soft); border-radius: 2px; background: var(--white); color: var(--text); padding: .6rem .75rem; }
+.nums input[aria-invalid=true] { outline: 3px solid #ffb4a8; }
+.stmt { background: var(--white); color: var(--text); padding: clamp(1.4rem, 3vw, 2.4rem); }
+.stmt h3 { margin-bottom: 1rem; } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; font-weight: 400; padding: .65rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; } td { text-align: right; white-space: nowrap; padding-left: 1rem; }
+.net { padding-top: 1.3rem; } .net b { display: block; font-size: clamp(2.4rem, 5vw, 3.3rem); margin: .2rem 0 .5rem; } .net .words { font-size: 1.5rem; line-height: 1.3; }
+.stmt small { display: block; font-size: 1rem; color: var(--soft); line-height: 1.55; } .stmt .btn { margin-top: 1.3rem; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; }
+.two li { padding: 1rem 0; border-bottom: 1px solid var(--rule); } .two li b { display: block; font-weight: 600; color: var(--plum); } .two h2 { margin-bottom: 1rem; }
+
+.visit { background: var(--sky); display: grid; grid-template-columns: 3fr 2fr; gap: 3rem 5rem; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.4rem; } form label { display: grid; gap: .3rem; align-content: start; } .wide { grid-column: 1 / -1; }
+.done { background: var(--plum); color: var(--white); padding: .85rem 1rem; } .done:empty { display: none; }
+address { font-style: normal; margin: 1.4rem 0 1rem; } .visit div > a { display: inline-block; padding: .5rem 0; } .visit th, .visit td { border: 0; padding: .3rem 0; } .visit table { margin-top: 1rem; }
+footer { padding: 1.7rem var(--pad); text-align: center; color: var(--soft); font-size: 1rem; }
+
+@media (max-width: 960px) {
+  .bar { grid-template-columns: auto auto; justify-content: space-between; } .bar nav { display: none; }
+  .homes ul, .land > div, .two, .visit { grid-template-columns: minmax(0, 1fr); } .homes li { max-width: 520px; }
+}
+@media (max-width: 560px) {
+  .name { font-size: 1.6rem; } .nums { grid-template-columns: 1fr 1fr; } .nums label:first-child { grid-column: 1 / -1; } form { grid-template-columns: minmax(0, 1fr); } .go .btn { flex: 1 1 100%; } .go { max-width: 20rem; margin: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="bar"><nav aria-label="Main"><a href="#homes">Homes to rent</a><a href="#landlords">Landlords</a><a href="#tenants">Tenants</a><a href="#visit">Contact</a></nav>
+    <a class="name" href="#top">Tavisholm</a><a class="tel" href="tel:+442079460134">020 7946 0134</a></div>
+  <div class="pitch"><h1>Letting and looking after London homes</h1>
+    <p>We find tenants, collect rent and manage repairs for landlords, and we answer the phone when a tenant needs something fixed.</p>
+    <div class="go"><a class="btn" href="#landlords">Let your property</a><a class="btn alt" href="#homes">Find a home to rent</a></div></div>
+  <svg class="street" viewBox="0 0 1800 372" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of a London terrace with sash windows, iron railings and painted front doors"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#6d6078"/><stop offset=".5" stop-color="#584a64"/><stop offset=".5" stop-color="#4a3c57"/><stop offset="1" stop-color="#4a3c57"/></linearGradient><symbol id="house" viewBox="0 0 150 340" overflow="visible"><path d="M0 62h150v170H0z" fill="#c8bcbe"/><path d="M0 232h150v108H0z" fill="#f8f6f6"/><path d="M0 248h150M0 264h150M0 280h150M0 296h150M0 312h150" stroke="#dcd5d8" stroke-width="1.2"/><path d="M-1 50h152v5H-1zM0 55h150v9H0z" fill="#f8f6f6"/><path d="M0 64h150v2.5H0z" fill="#a4969b"/><path d="M0 226h150v8H0z" fill="#fff"/><path d="M0 234h150v2H0z" fill="#cfc6ca"/><path d="M0 42h150v8H0z" fill="#c8bcbe"/><path d="M0 39h150v3.5H0z" fill="#f8f6f6"/><path d="M20 76h36v50h-36z" fill="#fff"/><path d="M24 80h28v42h-28z" fill="url(#g)"/><path d="M33.3 80v42M42.7 80v42M24 90.5h28M24 111.5h28" stroke="#fff" stroke-width="1" fill="none"/><path d="M24 101.0h28" stroke="#fff" stroke-width="2.6"/><path d="M18 126h40v4h-40z" fill="#e3dde0"/><path d="M94 76h36v50h-36z" fill="#fff"/><path d="M98 80h28v42h-28z" fill="url(#g)"/><path d="M107.3 80v42M116.7 80v42M98 90.5h28M98 111.5h28" stroke="#fff" stroke-width="1" fill="none"/><path d="M98 101.0h28" stroke="#fff" stroke-width="2.6"/><path d="M92 126h40v4h-40z" fill="#e3dde0"/><path d="M19 142h38v74h-38z" fill="#fff"/><path d="M23 146h30v66h-30z" fill="url(#g)"/><path d="M33.0 146v66M43.0 146v66M23 162.5h30M23 195.5h30" stroke="#fff" stroke-width="1" fill="none"/><path d="M23 179.0h30" stroke="#fff" stroke-width="2.6"/><path d="M17 216h42v4h-42z" fill="#e3dde0"/><path d="M93 142h38v74h-38z" fill="#fff"/><path d="M97 146h30v66h-30z" fill="url(#g)"/><path d="M107.0 146v66M117.0 146v66M97 162.5h30M97 195.5h30" stroke="#fff" stroke-width="1" fill="none"/><path d="M97 179.0h30" stroke="#fff" stroke-width="2.6"/><path d="M91 216h42v4h-42z" fill="#e3dde0"/><path d="M17 192h42M17 212h42M17 192v20M23 192v20M29 192v20M35 192v20M41 192v20M47 192v20M53 192v20M59 192v20" stroke="#3b2340" stroke-width="1.5" fill="none"/><path d="M15 212h46v3h-46z" fill="#3b2340"/><path d="M91 192h42M91 212h42M91 192v20M97 192v20M103 192v20M109 192v20M115 192v20M121 192v20M127 192v20M133 192v20" stroke="#3b2340" stroke-width="1.5" fill="none"/><path d="M89 212h46v3h-46z" fill="#3b2340"/><path d="M84 248h48v58h-48z" fill="#fff"/><path d="M88 252h40v50h-40z" fill="url(#g)"/><path d="M101.3 252v50M114.7 252v50M88 264.5h40M88 289.5h40" stroke="#fff" stroke-width="1" fill="none"/><path d="M88 277.0h40" stroke="#fff" stroke-width="2.6"/><path d="M82 306h52v4h-52z" fill="#e3dde0"/><path d="M20 322V262a20 20 0 0 1 40 0v60z" fill="#fff"/><path d="M25 262a15 15 0 0 1 30 0z" fill="url(#g)"/><path d="M40 262v-15M40 262l-11-10M40 262l11-10" stroke="#fff" stroke-width="1.2"/><path d="M25 265h30v57H25z" fill="currentColor"/><path d="M29 270h9v20h-9zM42 270h9v20h-9zM29 296h9v20h-9zM42 296h9v20h-9z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/><circle cx="51" cy="293" r="1.6" fill="#e7cf8b"/><path d="M18 322h44v6H18zM14 328h52v6H14zM10 334h60v6H10z" fill="#e3dde0"/><path d="M18 328h44M14 334h52" stroke="#bfb4b9" stroke-width="1"/><path d="M72 308h78M72 336h78M74.0 304v36M80.3 304v36M86.6 304v36M92.9 304v36M99.2 304v36M105.5 304v36M111.8 304v36M118.1 304v36M124.4 304v36M130.7 304v36M137.0 304v36M143.3 304v36M149.6 304v36" stroke="#3b2340" stroke-width="1.7" fill="none"/><path d="M8 308v32M8 306l10 0" stroke="#3b2340" stroke-width="1.7" fill="none"/><path d="M0 39v301" stroke="#b3a6ab" stroke-width="1"/></symbol><symbol id="chim" viewBox="0 0 44 44" overflow="visible"><path d="M4 12h36v32H4z" fill="#b3a5a9"/><path d="M1 8h42v5H1z" fill="#f8f6f6"/><path d="M8 0h6v8H8zM19 0h6v8h-6zM30 0h6v8h-6z" fill="#9b7f78"/></symbol></defs><use href="#chim" x="-22" y="0" width="44" height="44"/><use href="#chim" x="128" y="0" width="44" height="44"/><use href="#chim" x="278" y="0" width="44" height="44"/><use href="#chim" x="428" y="0" width="44" height="44"/><use href="#chim" x="578" y="0" width="44" height="44"/><use href="#chim" x="728" y="0" width="44" height="44"/><use href="#chim" x="878" y="0" width="44" height="44"/><use href="#chim" x="1028" y="0" width="44" height="44"/><use href="#chim" x="1178" y="0" width="44" height="44"/><use href="#chim" x="1328" y="0" width="44" height="44"/><use href="#chim" x="1478" y="0" width="44" height="44"/><use href="#chim" x="1628" y="0" width="44" height="44"/><use href="#chim" x="1778" y="0" width="44" height="44"/><use href="#house" x="0" y="4" width="150" height="340" color="#3b2340"/><use href="#house" x="150" y="4" width="150" height="340" color="#28435a"/><use href="#house" x="300" y="4" width="150" height="340" color="#3b2340"/><use href="#house" x="450" y="4" width="150" height="340" color="#6b2b3a"/><use href="#house" x="600" y="4" width="150" height="340" color="#33453f"/><use href="#house" x="750" y="4" width="150" height="340" color="#3b2340"/><use href="#house" x="900" y="4" width="150" height="340" color="#28435a"/><use href="#house" x="1050" y="4" width="150" height="340" color="#3b2340"/><use href="#house" x="1200" y="4" width="150" height="340" color="#33453f"/><use href="#house" x="1350" y="4" width="150" height="340" color="#6b2b3a"/><use href="#house" x="1500" y="4" width="150" height="340" color="#3b2340"/><use href="#house" x="1650" y="4" width="150" height="340" color="#28435a"/><path d="M0 344h1800v10H0z" fill="#d5cfd2"/><path d="M0 354h1800v3H0z" fill="#b3a6ab"/><path d="M0 357h1800v15H0z" fill="#8d8290"/></svg>
+</header>
+<main>
+<section class="homes" id="homes"><h2>Homes to rent now</h2>
+  <ul>
+    <li><svg viewBox="0 0 320 236" role="img" aria-label="Floor plan of a one-bedroom flat: living room and kitchen on the left, bedroom top right, shower room bottom right"><rect x="64" y="46" width="192" height="144" class="wall"/><path d="M168 46V190M168 128H256M204 128V190" class="in"/><path d="M84 46L130 46" class="gap"/><path d="M84 46L130 46" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M84 46L130 46" class="gl"/><path d="M190 46L234 46" class="gap"/><path d="M190 46L234 46" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M190 46L234 46" class="gl"/><path d="M222 190L240 190" class="gap"/><path d="M222 190L240 190" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M222 190L240 190" class="gl"/><path d="M178 190L195 190" class="gap"/><path d="M178 190L178 173A17 17 0 0 1 195 190" class="ln"/><path d="M168 152L168 136" class="gap"/><path d="M168 152L152 152A16 16 0 0 1 168 136" class="ln"/><path d="M178 128L195 128" class="gap"/><path d="M178 128L178 111A17 17 0 0 1 195 128" class="ln"/><path d="M204 140L204 155" class="gap"/><path d="M204 140L219 140A15 15 0 0 1 204 155" class="ln"/><path d="M68 172h82v14h-82zM76 175h16v8h-16z" class="ln"/><circle cx="128" cy="176" r="2.3" class="ln"/><circle cx="128" cy="182" r="2.3" class="ln"/><circle cx="137" cy="176" r="2.3" class="ln"/><circle cx="137" cy="182" r="2.3" class="ln"/><path d="M76 54h52v22h-52zM76 61h52M82 61v15M122 61v15" class="ln"/><circle cx="108" cy="140" r="10" class="ln"/><path d="M104 119h8v8h-8z" class="ln"/><path d="M104 153h8v8h-8z" class="ln"/><path d="M87 136h8v8h-8z" class="ln"/><path d="M121 136h8v8h-8z" class="ln"/><path d="M212 60h40v48h-40z" class="ln"/><path d="M212 76h40M216 64h14.0v8h-14.0zM234.0 64h14.0v8h-14.0z" class="ln"/><path d="M172 50h10v34h-10zM172 67h10" class="ln"/><path d="M238 132h12v5h-12z" class="ln"/><ellipse cx="244" cy="142.5" rx="4.5" ry="5.5" class="ln"/><rect x="238" y="162" width="13" height="9" class="ln"/><ellipse cx="244.5" cy="166.5" rx="4" ry="2.7" class="ln"/><rect x="207" y="163" width="26" height="23" class="ln"/><path d="M207 163l26 23M233 163l-26 23" class="ln"/><text x="108" y="104">Living</text><text x="232" y="121">Bed</text></svg><h3>One-bedroom flat<br>Placeholder Terrace</h3><dl><dt>Rent</dt><dd>£1,650 a month</dd><dt>Size</dt><dd>48 square metres</dd><dt>Deposit</dt><dd>£1,903</dd></dl><a href="#visit" data-home="the one-bedroom flat on Placeholder Terrace">Arrange a viewing</a></li>
+    <li><svg viewBox="0 0 320 236" role="img" aria-label="Floor plan of a two-bedroom flat: two bedrooms on the left, living room top right, kitchen and bathroom below"><rect x="45" y="32" width="230" height="173" class="wall"/><path d="M141 32V205M45 122H141M141 122H275M190 122V205" class="in"/><path d="M68 32L112 32" class="gap"/><path d="M68 32L112 32" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M68 32L112 32" class="gl"/><path d="M166 32L196 32" class="gap"/><path d="M166 32L196 32" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M166 32L196 32" class="gl"/><path d="M214 32L244 32" class="gap"/><path d="M214 32L244 32" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M214 32L244 32" class="gl"/><path d="M45 146L45 182" class="gap"/><path d="M45 146L45 182" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M45 146L45 182" class="gl"/><path d="M275 144L275 176" class="gap"/><path d="M275 144L275 176" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M275 144L275 176" class="gl"/><path d="M156 205L173 205" class="gap"/><path d="M156 205L156 188A17 17 0 0 1 173 205" class="ln"/><path d="M141 116L141 99" class="gap"/><path d="M141 116L124 116A17 17 0 0 1 141 99" class="ln"/><path d="M141 132L141 149" class="gap"/><path d="M141 132L124 132A17 17 0 0 0 141 149" class="ln"/><path d="M166 122L183 122" class="gap"/><path d="M166 122L166 105A17 17 0 0 1 183 122" class="ln"/><path d="M190 132L190 147" class="gap"/><path d="M190 132L205 132A15 15 0 0 1 190 147" class="ln"/><path d="M50 42h48v42h-48z" class="ln"/><path d="M66 42v42M54 46v15.0h8v-15.0zM54 65.0v15.0h8v-15.0z" class="ln"/><path d="M112 38h24v12h-24z" class="ln"/><path d="M76 156h42v45h-42z" class="ln"/><path d="M76 172h42M80 160h15.0v8h-15.0zM99.0 160h15.0v8h-15.0z" class="ln"/><path d="M52 126h40v10h-40z" class="ln"/><path d="M204 94h56v22h-56zM204 101h56M210 101v15M254 101v15" class="ln"/><circle cx="172" cy="68" r="10" class="ln"/><path d="M168 47h8v8h-8z" class="ln"/><path d="M168 81h8v8h-8z" class="ln"/><path d="M151 64h8v8h-8z" class="ln"/><path d="M185 64h8v8h-8z" class="ln"/><path d="M216 72h32v12h-32z" class="ln"/><path d="M196 187h74v14h-74zM204 190h16v8h-16z" class="ln"/><circle cx="248" cy="191" r="2.3" class="ln"/><circle cx="248" cy="197" r="2.3" class="ln"/><circle cx="257" cy="191" r="2.3" class="ln"/><circle cx="257" cy="197" r="2.3" class="ln"/><text x="98" y="106">Bed 1</text><text x="74" y="150">Bed 2</text><text x="236" y="60">Living</text><text x="240" y="164">Kitchen</text><path d="M141 160H156M172 160H190" class="in"/><path d="M172 160L156 160" class="gap"/><path d="M172 160L172 176A16 16 0 0 1 156 160" class="ln"/><rect x="145" y="188" width="0" height="0"/></svg><h3>Two-bedroom flat<br>Sample Gardens</h3><dl><dt>Rent</dt><dd>£2,200 a month</dd><dt>Size</dt><dd>69 square metres</dd><dt>Deposit</dt><dd>£2,538</dd></dl><a href="#visit" data-home="the two-bedroom flat on Sample Gardens">Arrange a viewing</a></li>
+    <li><svg viewBox="0 0 320 236" role="img" aria-label="Floor plans of a three-bedroom house: living room and kitchen on the ground floor, three bedrooms and a bathroom upstairs"><rect x="22" y="30" width="125" height="176" class="wall"/><rect x="173" y="30" width="125" height="176" class="wall"/><path d="M66 102V206M22 102H147" class="in"/><path d="M42 30L127 30" class="gap"/><path d="M42 30L127 30" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M42 30L127 30" class="gl"/><path d="M88 206L130 206" class="gap"/><path d="M88 206L130 206" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M88 206L130 206" class="gl"/><path d="M34 206L51 206" class="gap"/><path d="M34 206L34 189A17 17 0 0 1 51 206" class="ln"/><path d="M66 128L66 111" class="gap"/><path d="M66 128L83 128A17 17 0 0 0 66 111" class="ln"/><path d="M60 102L43 102" class="gap"/><path d="M60 102L60 85A17 17 0 0 0 43 102" class="ln"/><path d="M26 34h13v62h-13zM29 42h7v15h-7z" class="ln"/><circle cx="100" cy="64" r="10" class="ln"/><path d="M96 43h8v8h-8z" class="ln"/><path d="M96 77h8v8h-8z" class="ln"/><path d="M79 60h8v8h-8z" class="ln"/><path d="M113 60h8v8h-8z" class="ln"/><path d="M80 174h54v22h-54zM80 181h54M86 181v15M128 181v15" class="ln"/><path d="M26 126h16" class="ln"/><path d="M26 132h16" class="ln"/><path d="M26 138h16" class="ln"/><path d="M26 144h16" class="ln"/><path d="M26 150h16" class="ln"/><path d="M26 156h16" class="ln"/><path d="M26 162h16" class="ln"/><path d="M26 168h16" class="ln"/><path d="M42 123v49" class="ln"/><path d="M173 88H298M239 30V88M173 138H298M217 88V138" class="in"/><path d="M187 30L223 30" class="gap"/><path d="M187 30L223 30" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M187 30L223 30" class="gl"/><path d="M255 30L283 30" class="gap"/><path d="M255 30L283 30" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M255 30L283 30" class="gl"/><path d="M191 206L223 206" class="gap"/><path d="M191 206L223 206" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M191 206L223 206" class="gl"/><path d="M249 206L281 206" class="gap"/><path d="M249 206L281 206" style="stroke:#3b2340;stroke-width:6;fill:none"/><path d="M249 206L281 206" class="gl"/><path d="M231 88L214 88" class="gap"/><path d="M231 88L231 71A17 17 0 0 0 214 88" class="ln"/><path d="M245 88L262 88" class="gap"/><path d="M245 88L245 71A17 17 0 0 1 262 88" class="ln"/><path d="M231 138L248 138" class="gap"/><path d="M231 138L231 155A17 17 0 0 0 248 138" class="ln"/><path d="M179 38h36v38h-36z" class="ln"/><path d="M195 38v38M183 42v13.0h8v-13.0zM183 59.0v13.0h8v-13.0z" class="ln"/><rect x="265" y="36" width="28" height="46" class="ln"/><rect x="268" y="39" width="22" height="40" rx="6" class="ln"/><path d="M245 34h12v5h-12z" class="ln"/><ellipse cx="251" cy="44.5" rx="4.5" ry="5.5" class="ln"/><path d="M179 156h46v46h-46z" class="ln"/><path d="M179 172h46M183 160h17.0v8h-17.0zM204.0 160h17.0v8h-17.0z" class="ln"/><path d="M177 92h16" class="ln"/><path d="M177 98h16" class="ln"/><path d="M177 104h16" class="ln"/><path d="M177 110h16" class="ln"/><path d="M177 116h16" class="ln"/><path d="M177 122h16" class="ln"/><path d="M177 128h16" class="ln"/><path d="M177 134h16" class="ln"/><rect x="265" y="94" width="28" height="40" class="ln"/><path d="M265 108h28" class="ln"/><path d="M245 88V102M245 120V138" class="in"/><path d="M245 102L245 120" class="gap"/><path d="M245 102L263 102A18 18 0 0 1 245 120" class="ln"/><text x="84.5" y="226">Ground floor</text><text x="235.5" y="226">First floor</text></svg><h3>Three-bedroom house<br>Specimen Road</h3><dl><dt>Rent</dt><dd>£2,850 a month</dd><dt>Size</dt><dd>76 square metres</dd><dt>Deposit</dt><dd>£3,288</dd></dl><a href="#visit" data-home="the three-bedroom house on Specimen Road">Arrange a viewing</a></li>
+  </ul>
+  <p class="after">Example homes. The advertised rent is the rent: we do not take offers above it. Bills and council tax are extra.</p>
+</section>
+
+<section class="land" id="landlords"><div>
+  <div><h2>What would you earn each month?</h2>
+    <p class="intro">Enter your rent and choose how much you want us to do. The statement shows our fee in pounds.</p>
+    <fieldset id="lvls"><legend>Service</legend>
+      <label class="lvl"><input type="radio" name="lvl" value="full" checked><span><b>Full management</b>Tenants, rent, repairs, inspections and safety checks</span><em>12% of rent</em></label>
+      <label class="lvl"><input type="radio" name="lvl" value="rent"><span><b>Rent collection</b>We find the tenant and collect the rent, you handle repairs</span><em>8% of rent</em></label>
+      <label class="lvl"><input type="radio" name="lvl" value="find"><span><b>Tenant find</b>Viewings, references and paperwork, then you take over</span><em>£900 once</em></label></fieldset>
+    <div class="nums">
+      <label><span class="lab">Monthly rent (£)</span><input id="rent" type="number" inputmode="decimal" min="1" max="50000" step="any" value="2000"></label>
+      <label><span class="lab">Empty weeks a year</span><input id="void" type="number" inputmode="decimal" min="0" max="52" step="any" value="2"></label>
+      <label><span class="lab">Monthly costs (£)</span><input id="cost" type="number" inputmode="decimal" min="0" max="50000" step="any" value="150"></label></div>
+  </div>
+  <div class="stmt"><h3>Your example statement</h3>
+    <table id="tbl"><tbody>
+      <tr><th scope="row">Rent for 12 months</th><td id="s1"></td></tr><tr><th scope="row" id="l2"></th><td id="s2"></td></tr><tr><th scope="row" id="l3"></th><td id="s3"></td></tr><tr><th scope="row">Other costs</th><td id="s4"></td></tr><tr><th scope="row">Left over the year</th><td id="s5"></td></tr></tbody></table>
+    <p class="net" role="status"><span id="nl"></span><b id="net"></b></p>
+    <small>An estimate before tax, using example fees that include VAT. Other costs might be a mortgage, insurance or service charge.</small>
+    <a class="btn" href="#visit" id="val">Ask for a rental valuation</a></div>
+</div></section>
+
+<section class="two" id="tenants">
+  <div><h2>For landlords</h2><ul>
+    <li><b>Before anyone moves in</b>We check gas and electrical safety, the energy certificate and any council licence, and take a photographed inventory.</li>
+    <li><b>Choosing a tenant</b>We take up references, confirm income and carry out right to rent checks. You make the final decision.</li>
+    <li><b>During the tenancy</b>Rent reaches you with a monthly statement. Repairs over an amount you set need your approval, except in an emergency.</li>
+    <li><b>When it ends</b>We compare the home with the inventory, agree any deductions and return the rest of the deposit.</li></ul></div>
+  <div><h2>For tenants</h2><ul>
+    <li><b>What you pay</b>A holding deposit of up to one week's rent, then a deposit of up to five weeks' rent. We don't charge for viewings, references or contracts.</li>
+    <li><b>Your deposit</b>It goes into a government-approved protection scheme within 30 days, and we send you the details.</li>
+    <li><b>Your tenancy</b>Private tenancies in England now run from month to month with no fixed end date. You can leave by giving two months' notice.</li>
+    <li><b>Repairs</b>Report them by phone or email, with a photo if you can. No heating, no water and leaks are dealt with first.</li></ul></div>
+</section>
+
+<section class="visit" id="visit">
+  <div><h2>Talk to us</h2><form id="f">
+    <label>Name<input autocomplete="name" required></label><label>Phone or email<input required></label>
+    <label class="wide">I am a<select id="who"><option>Landlord with a property to let</option><option>Tenant looking for a home</option><option>Current tenant</option></select></label>
+    <label class="wide">How can we help?<textarea id="msg" rows="4" required></textarea></label>
+    <p class="wide">This form is a demo. Nothing you type is sent or saved.</p>
+    <div class="wide"><button class="btn">Send message</button></div><p class="wide done" id="done" role="status"></p></form></div>
+  <div><h2>Office</h2><address>32 Fictional Parade, Exampleton, London&nbsp;E0&nbsp;0FF</address>
+    <a href="tel:+442079460134">020 7946 0134</a><br><a href="mailto:lettings@tavisholm.example.com">lettings@tavisholm.example.com</a>
+    <table><tr><th scope="row">Monday to Friday</th><td>9am to 6pm</td></tr><tr><th scope="row">Saturday</th><td>10am to 4pm</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></table></div>
+</section>
+</main>
+<footer><p>This is an example website for a fictional business. Its homes, fees, address and phone number are made up.</p></footer>
+<script>
+const $ = s => document.querySelector(s);
+const gbp = n => (n < 0 ? '\u2212' : '') + '£' + Math.abs(Math.round(n)).toLocaleString('en-GB');
+const less = n => Math.round(n) ? gbp(-n) : '£0';
+const num = (id, lo, hi) => { const e = $(id), v = e.value.trim() === '' && !e.validity.badInput && lo === 0 ? 0 : parseFloat(e.value), ok = v >= lo && v <= hi; e.setAttribute('aria-invalid', !ok); return ok ? v : null; };
+function sum() {
+  const r = num('#rent', 1, 50000), w = num('#void', 0, 52), c = num('#cost', 0, 50000), l = $('[name=lvl]:checked').value;
+  const bad = r === null ? 'Enter a monthly rent between £1 and £50,000.' : w === null ? 'Empty weeks must be between 0 and 52.' : c === null ? 'Other costs must be between £0 and £50,000.' : '';
+  $('#tbl').hidden = !!bad; $('#net').className = bad ? 'words' : ''; $('#nl').textContent = bad ? '' : 'Average each month';
+  if (bad) { $('#net').textContent = bad; return; }
+  const year = r * 12, empty = year * w / 52, got = year - empty, fee = l === 'full' ? got * .12 : l === 'rent' ? got * .08 : 900, left = got - fee - c * 12;
+  $('#s1').textContent = gbp(year); $('#s2').textContent = less(empty); $('#s3').textContent = less(fee); $('#s4').textContent = less(c * 12); $('#s5').textContent = gbp(left);
+  $('#l2').textContent = w ? `Empty for ${w.toLocaleString('en-GB')} ${w === 1 ? 'week' : 'weeks'}` : 'No empty weeks';
+  $('#l3').textContent = l === 'full' ? 'Our fee, 12% of rent collected' : l === 'rent' ? 'Our fee, 8% of rent collected' : 'Our fee, paid once per new tenancy';
+  $('#net').textContent = gbp(left / 12);
+}
+$('#landlords').addEventListener('input', sum); sum();
+$('#val').addEventListener('click', () => { $('#who').selectedIndex = 0; const r = parseFloat($('#rent').value); $('#msg').value = 'I would like a rental valuation.' + (r > 0 ? ' I was expecting about ' + gbp(r) + ' a month.' : ''); });
+document.querySelectorAll('[data-home]').forEach(a => a.addEventListener('click', () => { $('#who').selectedIndex = 1; $('#msg').value = 'I would like to view ' + a.dataset.home + '.'; }));
+$('#f').addEventListener('submit', e => { e.preventDefault(); $('#done').textContent = 'Demo only, so nothing was sent. On a live site this message would reach the office.'; });
+</script>
+</body>
+</html>
