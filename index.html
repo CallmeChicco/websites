@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Websites for local shops, trades and firms: example sites</title>
-<meta name="description" content="Seven example one-page websites for London businesses, from bold shopfront designs to clean, professional ones for contractors, letting agents and accountants.">
+<meta name="description" content="Eight example one-page websites for London businesses, from bold shopfront designs to clean, professional ones for driving schools, contractors, letting agents and accountants.">
 <style>
 @font-face { font-family: Lilita; src: url(barber/fonts/lilita-one-latin.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Fredoka; src: url(nails/fonts/fredoka-latin.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
@@ -36,7 +36,7 @@ h1 { font-size: clamp(2.7rem, 6.6vw, 6rem); line-height: .97; }
 .grouphead { max-width: 1400px; margin: 0 auto clamp(1.6rem, 3vw, 2.6rem); } .grouphead p { margin-top: .6rem; max-width: 60ch; }
 /* The professional examples sit in plain frames, without the shopfront */
 .firms { padding: 0 var(--pad) clamp(3.5rem, 7vw, 6rem); }
-.firms ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 3rem); max-width: 1400px; margin: auto; }
+.firms ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 3.5vw, 3.5rem); max-width: 1400px; margin: auto; }
 .frame { display: block; position: relative; border: 1px solid #aeb7c6; } .frame:hover { border-color: var(--ink); }
 .frame .desk { display: block; width: 100%; height: auto; }
 .frame .phone { position: absolute; right: 16px; bottom: -22px; width: 20%; height: auto; border: 4px solid var(--ink); border-radius: 11px; background: var(--ink); }
@@ -56,7 +56,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.3rem); }
 .talk { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem 4rem; padding-block: clamp(2.8rem, 6vw, 5rem); }
 .talk .ways { font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; } .talk .ways + p { margin-top: 1rem; }
 footer { padding: 1.5rem var(--pad); }
-@media (max-width: 980px) { .firms ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 860px) { .intro, .gets, .talk { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 680px) { .firms ul, .parade ul, .gets ul { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -67,13 +66,15 @@ footer { padding: 1.5rem var(--pad); }
   <div class="bar"><span data-fill="name">Ali Chicco</span><a href="#contact">Get in touch</a></div>
   <div class="intro">
     <h1>Websites for the shops people walk past.</h1>
-    <div><p>I build simple one-page websites for London shops, trades and professional firms.</p><p>Here are seven example sites in two styles: <a href="#professional">clean and professional</a>, or <a href="#bold">bold and playful</a>. The businesses are made up, but you can open each page and try it out.</p></div>
+    <div><p>I build simple one-page websites for London shops, trades and professional firms.</p><p>Here are eight example sites in two styles: <a href="#professional">clean and professional</a>, or <a href="#bold">bold and playful</a>. The businesses are made up, but you can open each page and try it out.</p></div>
   </div>
 </header>
 <main>
 <section class="firms" id="professional" aria-labelledby="ph">
-  <div class="grouphead"><h2 id="ph">Clean and professional</h2><p>Calm, uncluttered designs for contractors, agents, consultants and offices.</p></div>
+  <div class="grouphead"><h2 id="ph">Clean and professional</h2><p>Calm, uncluttered designs for driving instructors, contractors, agents and offices.</p></div>
   <ul>
+    <li class="firm"><a class="frame" href="driving-school/index.html" aria-label="Open the driving school example site"><img class="desk" src="screenshots/driving-school-desktop.png" width="1280" height="800" alt="Driving school example site on a computer: a street seen from above, with a learner's car reversing into a parking space"><img class="phone" src="screenshots/driving-school-mobile.png" width="750" height="1500" alt=""></a>
+      <h3>Driving school</h3><p>Learners watch each driving test manoeuvre from above, then work out how many weeks their lessons could take and what they'd cost.</p><a class="open" href="driving-school/index.html">Open the driving school site</a></li>
     <li class="firm"><a class="frame" href="contractor/index.html" aria-label="Open the building contractor example site"><img class="desk" src="screenshots/contractor-desktop.png" width="1280" height="800" alt="Contractor example site on a computer: a large headline above a section drawing of a London house, with the new rear extension picked out in red"><img class="phone" src="screenshots/contractor-mobile.png" width="750" height="1500" alt=""></a>
       <h3>Building contractor</h3><p>Customers choose a type of project and its size, and see an example week-by-week programme they can add to an enquiry.</p><a class="open" href="contractor/index.html">Open the contractor site</a></li>
     <li class="firm"><a class="frame" href="lettings/index.html" aria-label="Open the letting agent example site"><img class="desk" src="screenshots/lettings-desktop.png" width="1280" height="800" alt="Letting agent example site on a computer: a centred headline on pale blue above a drawing of a London terrace"><img class="phone" src="screenshots/lettings-mobile.png" width="750" height="1500" alt=""></a>
@@ -111,7 +112,7 @@ footer { padding: 1.5rem var(--pad); }
   <h2 id="ch">Want one for your business?</h2>
   <div><p class="ways">Email <span data-fill="email">ali_daoud123@outlook.com</span></p><p>Tell me what you do and where you are, and I'll talk you through what your page could look like.</p></div>
 </div></section>
-<footer><p>The seven sites on this page are examples for fictional businesses, not work for real clients.</p></footer>
+<footer><p>The eight sites on this page are examples for fictional businesses, not work for real clients.</p></footer>
 <script>
 /* YOUR DETAILS: change the two lines below, keep the quote marks, then save.
    The email turns into a link. */

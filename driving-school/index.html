@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marlowbrook Driving School: lessons in Lewisham and Catford</title>
+<meta name="description" content="Manual and automatic driving lessons in south-east London. Watch each test manoeuvre from above and work out what your lessons could cost. Example website for a fictional driving school.">
+<style>
+/* A south London street seen from above: tarmac, pavement, front gardens and one red L. */
+:root {
+  --ink: #23272d; --tar: #59616b; --red: #c4121f; --lawn: #dfeccb; --leaf: #7fa863; --pave: #e3e4e0; --soft: #565e67; --white: #fff;
+  --sans: "Gill Sans Nova", "Gill Sans MT", "Gill Sans", "Gillius ADF", Cabin, Calibri, Roboto, "Noto Sans", sans-serif;
+  --pad: max(1.25rem, calc((100vw - 1180px) / 2));
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.1875rem/1.5 var(--sans); word-spacing: .07em; }
+p, li, #steps button { text-wrap: pretty; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend { margin: 0; padding: 0; border: 0; } ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 700; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); letter-spacing: -.02em; line-height: 1; }
+h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); letter-spacing: -.01em; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.btn { display: inline-block; background: var(--red); color: var(--white); border: 0; border-radius: 6px; padding: .7rem 1.4rem; min-height: 48px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #980b16; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.1rem var(--pad); }
+.name { display: flex; align-items: center; gap: .75rem; font-weight: 700; font-size: 1.35rem; line-height: 1.05; text-decoration: none; min-height: 48px; }
+.name svg { width: 44px; height: 44px; flex: none; }
+.bar nav { display: flex; align-items: center; gap: 1.8rem; } .bar nav a { text-decoration: none; padding: .6rem 0; } .bar nav a:hover { text-decoration: underline; }
+.bar nav .tel { font-weight: 700; white-space: nowrap; padding: .75rem 0; }
+.pitch { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.2rem 4rem; align-items: end; padding: clamp(1.4rem, 3vw, 2.6rem) var(--pad) clamp(1.8rem, 3vw, 2.6rem); }
+.pitch .btn { margin-top: 1.1rem; }
+
+/* The street */
+.stage { position: relative; background: var(--lawn); }
+.stage svg { display: block; width: 100%; height: clamp(290px, 35vw, 520px); }
+.panel { background: var(--ink); color: var(--white); padding: 1.6rem var(--pad) 2.2rem; }
+.panel :focus-visible { outline-color: var(--white); }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.pick { display: flex; flex-wrap: wrap; gap: .6rem; }
+.pick label { position: relative; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick span { display: block; padding: .55rem 1rem; border: 2px solid #7d8792; border-radius: 6px; }
+.pick label:hover span { border-color: var(--white); }
+.pick input:checked + span { background: var(--white); border-color: var(--white); color: var(--ink); font-weight: 700; }
+.pick input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 3px; }
+#play { min-width: 8.5rem; }
+#steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.4rem; margin-top: 1.5rem; }
+#steps button { width: 100%; height: 100%; text-align: left; vertical-align: top; background: none; border: 0; border-top: 5px solid #67707a; padding: .7rem 0 .3rem; cursor: pointer; color: #d5d9dd; display: flex; align-items: flex-start; }
+#steps button:hover { border-color: #aab2ba; }
+#steps button[aria-current] { border-color: var(--white); color: var(--white); }
+.note { color: #d5d9dd; margin-top: 1.1rem; font-size: 1.05rem; }
+
+section { padding: clamp(3.4rem, 7vw, 5.8rem) var(--pad); }
+/* Prices, set out like a local direction sign */
+.cost { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; }
+.sign { border: 7px solid var(--ink); border-radius: 18px; padding: 1.6rem 1.8rem 1.3rem; }
+.sign table { width: 100%; border-collapse: collapse; margin-top: .9rem; }
+.sign th, .sign td { padding: .6rem 0 .6rem 1rem; text-align: right; font-variant-numeric: lining-nums tabular-nums; } .sign th:first-child { text-align: left; padding-left: 0; }
+.sign thead th { font-weight: 400; color: var(--soft); padding-bottom: .2rem; } .sign tbody th { font-weight: 400; } .sign td { font-weight: 700; font-size: 1.45rem; line-height: 1.2; }
+.under { margin-top: 1rem; color: var(--soft); }
+.plan > p { margin-top: .8rem; }
+.fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.5rem 0; align-items: end; }
+.lab { display: block; margin-bottom: .3rem; line-height: 1.2; }
+.fields input, .fields select, form input, form select, form textarea { width: 100%; min-height: 50px; border: 2px solid var(--soft); border-radius: 6px; background: var(--white); padding: .5rem .7rem; }
+[aria-invalid=true] { border-color: var(--red) !important; }
+.answer { background: var(--lawn); border-radius: 6px; padding: 1.2rem 1.4rem; } .answer b { display: block; font-size: clamp(1.5rem, 2.4vw, 1.95rem); line-height: 1.15; margin-bottom: .4rem; }
+
+/* The way to a licence */
+.way { background: var(--tar); color: var(--white); } .way :focus-visible { outline-color: var(--white); } .way > p { margin-top: .7rem; max-width: 60ch; }
+.way ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 2.4rem; padding-top: 2.4rem; background: repeating-linear-gradient(90deg, var(--white) 0 64px, transparent 64px 104px) 0 0 / 100% 7px no-repeat; }
+.way h3 { font-size: 1.45rem; margin-bottom: .5rem; }
+.way .small { margin-top: 2.2rem; }
+
+.local { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; }
+.local h2 { margin-bottom: 1.1rem; }
+.areas { columns: 2; column-gap: 2rem; } .areas li { padding: .22rem 0; }
+.hours { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; } .hours dd { text-align: right; font-variant-numeric: lining-nums; }
+.local p { margin-top: 1.1rem; }
+.know li { padding: .8rem 0; border-top: 1px solid #c6cbc9; } .know li:last-child { border-bottom: 1px solid #c6cbc9; } .know b { display: block; }
+
+.book { background: var(--lawn); } .book > div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem 5rem; }
+.book .big { display: inline-block; font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.3rem); margin: .8rem 0 .3rem; padding: .3rem 0; white-space: nowrap; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.2rem; } form .wide { grid-column: 1 / -1; } textarea { min-height: 7rem !important; resize: vertical; display: block; }
+#done { grid-column: 1 / -1; font-weight: 700; min-height: 1.5em; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 3rem; padding: 1.6rem var(--pad); }
+
+@media (max-width: 900px) {
+  .pitch, .cost, .local, .book > div { grid-template-columns: minmax(0, 1fr); }
+  .way ol { grid-template-columns: 1fr 1fr; }
+  .bar nav a:not(.tel) { display: none; }
+  #steps { grid-auto-flow: row; gap: 0; } #steps button { border-top: 0; border-left: 5px solid #67707a; padding: .6rem 0 .6rem 1rem; min-height: 48px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1.125rem; }
+  .name { font-size: 1.12rem; } .bar .tel { font-size: 1.05rem; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .pick span { height: 100%; padding: .55rem .7rem; line-height: 1.2; min-height: 48px; display: flex; align-items: center; } #play { width: 100%; }
+  .book p a, .small a { display: inline-block; padding: .55rem 0; }
+  .fields, form, .way ol { grid-template-columns: minmax(0, 1fr); } .way ol { gap: 1.6rem; }
+  .sign { padding: 1.2rem 1rem .9rem; border-width: 5px; } .sign th, .sign td { padding-left: .7rem; } .sign th { line-height: 1.2; } .sign td { font-size: 1.3rem; } .sign thead th { font-size: 1rem; }
+}
+@media (max-width: 350px) { .name { font-size: 1rem; gap: .5rem; } .name svg { width: 36px; height: 36px; } .bar { gap: .6rem; } .bar .tel { font-size: .98rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="name" href="#top" id="top"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1.5" y="1.5" width="41" height="41" rx="4" fill="#fff" stroke="#23272d" stroke-width="2"/><path d="M13 8h8v21h12v7H13z" fill="#c4121f"/></svg><span>Marlowbrook<br>Driving School</span></a>
+    <nav aria-label="Main"><a href="#prices">Prices</a><a href="#licence">Getting your licence</a><a href="#areas">Areas and hours</a><a class="tel" href="tel:+442079460176">020 7946 0176</a></nav>
+  </div>
+  <div class="pitch">
+    <h1>Learn to drive in Lewisham and Catford.</h1>
+    <div><p>Manual and automatic lessons from £38 an hour. We pick you up from home, school or work, and teach on the roads you'll use every day.</p><a class="btn" href="#book">Ask about lessons</a></div>
+  </div>
+</header>
+<main>
+<div class="stage"><svg id="scene" viewBox="0 -1 34 14" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A street seen from above, with a learner's car showing the chosen manoeuvre"></svg></div>
+<div class="panel" id="tool" role="group" aria-labelledby="th">
+  <h2 id="th">Watch a manoeuvre before you try it</h2>
+  <p class="note" style="margin:.4rem 0 1.3rem">The examiner will ask you to do one of these in your driving test.</p>
+  <div class="ctl">
+    <div class="pick" role="radiogroup" aria-label="Manoeuvre">
+      <label><input type="radio" name="m" value="parallel" checked><span>Parallel park</span></label>
+      <label><input type="radio" name="m" value="back"><span>Reverse into a bay</span></label>
+      <label><input type="radio" name="m" value="front"><span>Drive into a bay</span></label>
+      <label><input type="radio" name="m" value="right"><span>Pull up on the right</span></label>
+    </div>
+    <button class="btn" id="play" type="button">Play</button>
+  </div>
+  <ol id="steps"></ol>
+</div>
+
+<section class="cost" id="prices">
+  <div>
+    <div class="sign"><h2>Lesson prices</h2>
+      <table><thead><tr><th scope="col"><span>Length</span></th><th scope="col">Manual</th><th scope="col">Automatic</th></tr></thead>
+      <tbody><tr><th scope="row">1 hour</th><td>£38</td><td>£41</td></tr><tr><th scope="row">2 hours</th><td>£76</td><td>£82</td></tr><tr><th scope="row">10 hours, paid upfront</th><td>£360</td><td>£390</td></tr><tr><th scope="row">Car for your test</th><td>£95</td><td>£100</td></tr></tbody></table>
+    </div>
+    <p class="under">Car for your test includes an hour's practice just before it. Test fees are paid separately, on GOV.UK.</p>
+  </div>
+  <div class="plan" id="plan">
+    <h2>How long could it take?</h2>
+    <p>On average, people need 45 hours of lessons and 22 hours of private practice to pass. Some need fewer and some need more.</p>
+    <div class="fields">
+      <div><label class="lab" for="had">Hours you've had</label><input id="had" type="number" inputmode="decimal" min="0" max="200" step="1" value="0" aria-describedby="out"></div>
+      <div><label class="lab" for="per">Hours a week</label><select id="per"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div><label class="lab" for="box">Gearbox</label><select id="box"><option value="38">Manual</option><option value="41">Automatic</option></select></div>
+    </div>
+    <div class="answer" id="out" aria-live="polite"><b id="o1"></b><span id="o2"></span></div>
+  </div>
+</section>
+
+<section class="way" id="licence">
+  <h2>From provisional to pass</h2>
+  <ol>
+    <li><h3>1. Provisional licence</h3><p>Apply on GOV.UK from 15 years and 9 months. It costs £34 online. Most people can start driving a car at 17.</p></li>
+    <li><h3>2. Theory test</h3><p>Costs £23. You can start lessons first, and it helps to study while you're learning on the road.</p></li>
+    <li><h3>3. Lessons and practice</h3><p>We keep a simple record of what you've covered, so you always know what to practise next.</p></li>
+    <li><h3>4. Driving test</h3><p>Costs £62 on weekdays, or £75 on evenings, weekends and bank holidays. We'll tell you when we think you're ready.</p></li>
+  </ol>
+  <p class="small">Fees checked in December 2026. See the <a href="https://www.gov.uk/driving-test-cost">current test costs on GOV.UK</a>.</p>
+</section>
+
+<section class="local" id="areas">
+  <div><h2>Where we pick up</h2>
+    <ul class="areas"><li>Lewisham</li><li>Catford</li><li>Hither Green</li><li>Ladywell</li><li>Brockley</li><li>Lee</li><li>Blackheath</li><li>Forest Hill</li><li>Bellingham</li><li>Grove Park</li></ul>
+    <p>Somewhere nearby? Ask us, as we can often meet you on the way.</p>
+    <h2 style="margin-top:2.6rem">Lesson times</h2>
+    <dl class="hours"><dt>Monday to Friday</dt><dd>8am to 8pm</dd><dt>Saturday</dt><dd>9am to 5pm</dd><dt>Sunday</dt><dd>10am to 2pm</dd></dl>
+  </div>
+  <div><h2>Before your first lesson</h2>
+    <ul class="know">
+      <li><b>Bring your provisional licence.</b>We need to see it before you drive.</li>
+      <li><b>Check your eyesight.</b>You must be able to read a number plate from 20 metres. Bring your glasses if you need them.</li>
+      <li><b>Wear flat, comfortable shoes.</b>Thin soles make it easier to feel the pedals.</li>
+      <li><b>Never driven before?</b>Your first lesson starts on a quiet road, with time to get used to the car.</li>
+      <li><b>Need to cancel?</b>Give us 48 hours' notice and there's no charge.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="book" id="book"><div>
+  <div><h2>Ask about lessons</h2><p style="margin-top:.8rem">Call us, or send a few details and we'll reply with the next free times.</p>
+    <a class="big" href="tel:+442079460176">020 7946 0176</a><p><a href="mailto:hello@example.com">hello@example.com</a></p></div>
+  <form id="f">
+    <div><label class="lab" for="nm">Your name</label><input id="nm" name="name" autocomplete="name" required></div>
+    <div><label class="lab" for="ph">Phone number</label><input id="ph" name="tel" type="tel" autocomplete="tel" required></div>
+    <div><label class="lab" for="pc">Pick-up postcode</label><input id="pc" name="postcode" autocomplete="postal-code"></div>
+    <div><label class="lab" for="gb">Gearbox</label><select id="gb" name="gearbox"><option>Manual</option><option>Automatic</option><option>Not sure yet</option></select></div>
+    <div class="wide"><label class="lab" for="ms">Anything we should know?</label><textarea id="ms" name="message"></textarea></div>
+    <div class="wide"><button class="btn" type="submit">Send my details</button></div>
+    <p id="done" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><p>Marlowbrook Driving School</p><p>This is an example website for a fictional business. Its prices, email address and phone number are made up.</p></footer>
+
+<script>
+const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- Manoeuvres. Distances are in metres; x, y and angle belong to the back axle. ---------- */
+const swing = (d, r) => r * Math.acos(1 - d / (2 * r)), across = (d, r) => 2 * r * Math.sin(Math.acos(1 - d / (2 * r)));
+const P = swing(2.6, 4.6), R = swing(5.5, 9), Q = 4.7 * Math.PI / 2, x0 = 9.6 + across(2.6, 4.6);
+const moves = {
+  /* each part: [distance (minus means reverse), curve (minus means steering left), step number] */
+  parallel: { from: [x0 - 11, 5.75, 0], cars: [[15.5, 2.2, 0], [3.2, 2.2, 0], [27, 2.2, 0]],
+    parts: [[11, 0, 0], [-P, -1 / 4.6, 1], [-P, 1 / 4.6, 2], [.35, 0, 3]],
+    steps: ['Stop level with the car in front of the space, about a metre away from it.', 'Check all around. Reverse slowly, steering left towards the kerb.', 'Steer right to bring the front of the car in.', 'Straighten up, close to the kerb and parallel with it.'] },
+  back: { bays: 1, from: [9, 8.9, 0], cars: [[12.1, 1.3, 1], [17.3, 1.3, 1], [6.9, 1.3, 1], [25.1, 1.3, 1]],
+    parts: [[11.3, 0, 0], [-Q, -1 / 4.7, 1], [-1.5, 0, 2], [-.5, 0, 3]],
+    steps: ['Drive past the bay you want and stop.', 'Check all around. Reverse slowly, steering left into the bay.', "Straighten the wheels when you're in line with the bay.", 'Keep looking behind, and stop inside the lines.'] },
+  front: { bays: 1, from: [3.5, 10.6, 0], cars: [[12.1, 1.3, 1], [19.9, 1.3, 1], [6.9, 1.3, 1]],
+    parts: [[7.4, 0, 0], [Q, -1 / 4.7, 1], [1.15, 0, 1], [-1.15, 0, 2], [-Q, -1 / 4.7, 3]],
+    steps: ['Keep well out from the bays, to give yourself room to turn.', 'Steer left into the bay, and stop inside the lines.', 'To leave, check all around and reverse straight back.', 'Steer left as you come out, keeping a lookout for people and cars.'] },
+  right: { from: [1, 3.55, 0], cars: [], parts: [[2, 0, 0], [R, 1 / 9, 0], [R, -1 / 9, 1], [4.6, 0, 1], [-8.4, 0, 2], [.8, 0, 3], [R, -1 / 9, 3], [R, 1 / 9, 3], [2.5, 0, 3]],
+    steps: ["Check your mirrors, signal right, and cross when it's clear.", 'Stop beside the right-hand kerb, parallel with it.', 'Check all around, then reverse for two car lengths.', "Signal left, check again, and rejoin the traffic when it's safe."] }
+};
+/* Turn the parts into a list of positions, each with a time in seconds */
+function track(m) {
+  let [x, y, a] = m.from, t = 0; const pts = [{ x, y, a, k: 0, s: m.parts[0][2], t }], runs = [];
+  m.parts.forEach(p => { const r = runs[runs.length - 1], brk = !r || Math.sign(r[0][0]) !== Math.sign(p[0]) || (m === moves.right && p === m.parts[4]); brk ? runs.push([p]) : r.push(p); });
+  runs.forEach((run, ri) => {
+    const len = run.reduce((n, p) => n + Math.abs(p[0]), 0), top = run[0][0] > 0 ? 4.6 : 2.3; let gone = 0;
+    if (ri) { t += .9; pts.push({ ...pts[pts.length - 1], t, k: run[0][1], s: run[0][2] }); }
+    run.forEach(([d, k, s]) => { const n = Math.ceil(Math.abs(d) / .05), h = d / n;
+      for (let i = 0; i < n; i++) { a += k * h / 2; x += Math.cos(a) * h; y += Math.sin(a) * h; a += k * h / 2; gone += Math.abs(h);
+        t += Math.abs(h) / Math.min(top, .35 + Math.sqrt(2.6 * Math.min(gone, len - gone + .02))); pts.push({ x, y, a, k, s, t }); } });
+  });
+  return pts;
+}
+
+/* ---------- Drawing ---------- */
+const g = (t, s = '') => `<g transform="${t}">${s}</g>`, rc = (x, y, w, h, f, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${e}/>`;
+const body = (c, me) => `${rc(-.72, -.82, 4.2, 1.8, '#23272d', .55, 'opacity=".22"')}<g class="fw">${[-.78, .56].map(y => `<rect class="${me ? 'wheel' : ''}" x="2.2" y="${y}" width=".7" height=".22" rx=".08" fill="#15181c"/>`).join('')}</g>
+  <path d="M-.8-.55C-.8-.8-.65-.9-.4-.9H2.7C3.2-.88 3.4-.7 3.4 0S3.2.88 2.7.9H-.4C-.65.9-.8.8-.8.55Z" fill="${c}"/>
+  <path d="M1.72-.72 2.35-.6Q2.5 0 2.35.6L1.72.72Q1.86 0 1.72-.72ZM-.05-.7-.5-.6Q-.6 0-.5.6L-.05.7Q-.14 0-.05-.7Z" fill="#26323d"/><path d="M.1-.8H1.6L1.75-.74H-.02ZM.1.8H1.6L1.75.74H-.02Z" fill="#26323d"/>
+  <path d="M3.28-.72 3.05-.8M3.28.72 3.05.8" stroke="#fff6cf" stroke-width=".13" stroke-linecap="round"/><path d="M-.77-.62-.7-.78M-.77.62-.7.78" stroke="${me ? '#ff8b80' : '#8f1f1f'}" stroke-width=".13" stroke-linecap="round"/>
+  <path d="M1.95-.9v-.16h.2l.05.16ZM1.95.9v.16h.2l.05-.16Z" fill="${c}"/>${me ? `<g transform="translate(.82 0) rotate(90)">${rc(-.52, -.52, 1.04, 1.04, '#fff', .08)}<path d="M-.24-.38H-.02V.18H.32V.38H-.24Z" fill="#c4121f"/></g>` : ''}`;
+const paint = ['#8fa3b5', '#46505c', '#b9b4a8', '#6f8a86'];
+const tree = (x, y, r) => `<circle cx="${x + .25}" cy="${y + .3}" r="${r}" fill="#23272d" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="#7fa863"/><circle cx="${x - r * .25}" cy="${y - r * .28}" r="${r * .62}" fill="#96bb79"/>`;
+function ground(m) {
+  let s = '';
+  if (m.bays) {
+    s += rc(-30, -10, 100, 40, '#dfeccb') + rc(-30, .7, 100, 11.9, '#59616b') + rc(-30, .45, 100, .3, '#c9cbc6') + rc(-30, 12.5, 100, .3, '#c9cbc6');
+    for (let i = -14; i < 26; i++) s += rc(14.3 + i * 2.6 - .05, 1, .1, 4.9, '#fff');
+    s += `<path d="M7 9.6h3.6m-1-.7 1 .7-1 .7M24 9.6h3.6m-1-.7 1 .7-1 .7" fill="none" stroke="#fff" stroke-width=".16" opacity=".75"/>`;
+    for (let x = -26; x < 62; x += 6.4) s += tree(x, -.9 - (x % 3) * .12, 1.15) + tree(x + 3, 14, 1.3);
+  } else {
+    s += rc(-30, -10, 100, 40, '#dfeccb') + rc(-30, .3, 100, 1.75, '#e3e4e0') + rc(-30, 10.7, 100, 1.75, '#e3e4e0') + rc(-30, 2, 100, 8.7, '#59616b') + rc(-30, 1.85, 100, .15, '#aeb2af') + rc(-30, 10.7, 100, .15, '#aeb2af');
+    for (let x = -30; x < 70; x += 1.2) s += rc(x, .3, .03, 1.55, '#c9cbc6') + rc(x, 10.85, .03, 1.6, '#c9cbc6');
+    for (let x = -28; x < 66; x += 5.6) s += rc(x, -.05, 4.3, .4, '#7fa863', .2) + rc(x, 12.4, 4.3, .4, '#7fa863', .2) + rc(x + 4.35, -3, 1.2, 3.35, '#efeee9') + rc(x + 4.35, 12.4, 1.2, 4, '#efeee9');
+    for (let x = -25; x < 66; x += 11.2) s += tree(x, -.75, 1) + tree(x + 5.4, 13.35, 1.05);
+    for (let x = -28; x < 66; x += 6) s += rc(x, 6.6, 3, .12, '#fff');
+  }
+  return s;
+}
+const svg = $('#scene'), H = 14; let cur, pts, at = 0, clock = 0, last = 0, on = false, end = Infinity, wide = 34;
+const pos = p => `translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) rotate(${(p.a * 180 / Math.PI).toFixed(2)})`;
+/* The painted line follows the middle of the car */
+const line = l => 'M' + l.filter((p, i) => i % 4 === 0 || i === l.length - 1).map(p => (p.x + 1.3 * Math.cos(p.a)).toFixed(2) + ' ' + (p.y + 1.3 * Math.sin(p.a)).toFixed(2)).join('L');
+function size() { const b = svg.getBoundingClientRect(); wide = H * b.width / b.height; if (pts) show(at); }
+function show(i) {
+  at = i; const p = pts[i], mid = wide >= 30 ? 17 : Math.min(30 - wide / 2, Math.max(2 + wide / 2, p.x + 1.3));
+  svg.setAttribute('viewBox', `${(mid - wide / 2).toFixed(2)} -1 ${wide.toFixed(2)} ${H}`);
+  $('#me').setAttribute('transform', pos(p)); $('#trail').setAttribute('d', line(pts.slice(0, i + 1)));
+  const w = Math.atan(2.55 * p.k) * 180 / Math.PI;
+  document.querySelectorAll('#me .wheel').forEach((e, n) => e.setAttribute('transform', `rotate(${w.toFixed(1)} 2.55 ${n ? .67 : -.67})`));
+  document.querySelectorAll('#steps button').forEach((b, n) => n === p.s ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+}
+function choose(k) {
+  on = false; cur = moves[k]; pts = track(cur);
+  const last = pts[pts.length - 1];
+  svg.innerHTML = ground(cur) + `<path d="${line(pts)}" fill="none" stroke="#fff" stroke-width=".1" stroke-dasharray=".35 .35" opacity=".6"/><path id="trail" fill="none" stroke="#ffd23c" stroke-width=".2" stroke-linejoin="round"/>`
+    + (k === 'parallel' || k === 'back' ? `<g transform="${pos(last)}"><rect x="-.8" y="-.9" width="4.2" height="1.8" rx=".5" fill="none" stroke="#ffd23c" stroke-width=".1" stroke-dasharray=".3 .25"/></g>` : '')
+    + cur.cars.map(([x, y, up], i) => up ? g(`translate(${x + .9} ${y + (i % 2 ? .8 : 3.4)}) rotate(${i % 2 ? 90 : -90})`, body(paint[i % 4])) : g(`translate(${x + .8} ${y + .9})`, body(paint[i % 4]))).join('')
+    + `<g id="me">${body('#f4f5f3', 1)}</g>`;
+  $('#steps').innerHTML = cur.steps.map((s, i) => `<li><button type="button" data-s="${i}">${s}</button></li>`).join('');
+  show(0); label();
+}
+const label = () => $('#play').textContent = on ? 'Pause' : at >= pts.length - 1 ? 'Play again' : 'Play';
+function tick(now) {
+  if (!on) return;
+  clock += Math.min(.05, (now - last) / 1000); last = now;
+  let i = at; while (i < pts.length - 1 && pts[i + 1].t <= clock) i++;
+  show(i);
+  if (i >= pts.length - 1) { on = false; label(); return; }
+  requestAnimationFrame(tick);
+}
+function go(i) { show(i); clock = pts[i].t; last = performance.now(); on = true; label(); requestAnimationFrame(tick); }
+$('#play').addEventListener('click', () => {
+  if (on) { on = false; label(); return; }
+  if (calm.matches) { /* no movement: jump to the end of the next step */
+    const s = at >= pts.length - 1 ? 0 : at === 0 ? 0 : pts[at].s + 1; show(pts.findLastIndex(p => p.s <= s)); label(); return; }
+  go(at >= pts.length - 1 ? 0 : at);
+});
+$('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = +b.dataset.s; on = false;
+  if (calm.matches) { show(pts.findLastIndex(p => p.s <= s)); label(); } else setTimeout(() => go(pts.findIndex(p => p.s === s)), 20); });
+document.querySelectorAll('[name=m]').forEach(r => r.addEventListener('change', () => { choose(r.value); if (!calm.matches) setTimeout(() => go(0), 350); }));
+addEventListener('resize', size);
+choose($('[name=m]:checked').value); size();
+if (!calm.matches) setTimeout(() => { if (!on && at === 0) go(0); }, 900);
+
+/* ---------- How long could it take? ---------- */
+function plan() {
+  const v = $('#had').value.trim(), had = +v, per = +$('#per').value, rate = +$('#box').value, bad = v === '' || !(had >= 0 && had <= 200);
+  $('#had').setAttribute('aria-invalid', bad);
+  if (bad) { $('#o1').textContent = 'Enter your hours'; $('#o2').textContent = 'Use a number from 0 to 200.'; return; }
+  const left = 45 - had;
+  if (left <= 0) { $('#o1').textContent = "You've reached the average"; $('#o2').textContent = "Book a single lesson and we'll tell you what's left to work on before your test."; return; }
+  const w = Math.ceil(left / per), d = new Date(); d.setDate(d.getDate() + w * 7);
+  $('#o1').textContent = `About ${w} ${w === 1 ? 'week' : 'weeks'} and £${(left * rate).toLocaleString('en-GB', { maximumFractionDigits: 0 })}`;
+  $('#o2').textContent = `That would bring you to 45 hours of lessons around ${d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}, at the hourly price. Paying for 10 hours at a time costs less.`;
+}
+$('#plan').addEventListener('input', plan); plan();
+$('#f').addEventListener('submit', e => { e.preventDefault(); $('#done').textContent = 'Demo only, so nothing was sent. On a live site this would reach your instructor.'; });
+</script>
+</body>
+</html>
